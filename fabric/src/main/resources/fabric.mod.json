@@ -16,10 +16,13 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.akaikenshi.fabric.ExampleModFabric"
+      "com.akaikenshi.fabric.ArmorersDreamModFabric"
     ],
     "client": [
-      "com.akaikenshi.fabric.client.ExampleModFabricClient"
+      "com.akaikenshi.fabric.client.ArmorersDreamModFabricClient"
+    ],
+    "fabric-datagen": [
+      "com.akaikenshi.fabric.data.ArmorersDreamDataGenerator"
     ]
   },
   "mixins": [

@@ -6,6 +6,13 @@ architectury {
     platformSetupLoomIde()
     fabric()
 }
+fabricApi {
+    configureDataGeneration {
+        client = true
+        outputDirectory = project(":common").file("src/main/generated")
+        addToResources = false
+    }
+}
 
 configurations {
     common {
