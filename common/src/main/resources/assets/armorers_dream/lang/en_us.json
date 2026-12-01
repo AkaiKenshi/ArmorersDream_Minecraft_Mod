@@ -1,5 +1,11 @@
 {
   "item.armorers_dream.iron_armor_plating": "Armor Iron Plating",
 
+  "item.armorers_dream.iron_knight_armor_boots": "Iron Knight Armor Boots",
+  "item.armorers_dream.iron_knight_armor_chestplate": "Iron Knight Armor Chestplate",
+  "item.armorers_dream.iron_knight_armor_helmet": "Iron Knight Armor helmet",
+  "item.armorers_dream.iron_knight_armor_leggins": "Iron Knight Armor leggings",
+
+
   "category.armorers_tab": "Armorers Dream"
 }
