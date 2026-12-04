@@ -3,7 +3,7 @@
 	"minecraft:geometry": [
 		{
 			"description": {
-				"identifier": "geometry.Knight_Layer_1",
+				"identifier": "geometry.unknown",
 				"texture_width": 128,
 				"texture_height": 64,
 				"visible_bounds_width": 3,
@@ -20,8 +20,8 @@
 					"parent": "bipedHead",
 					"pivot": [0, 24, 0],
 					"cubes": [
-						{"origin": [-4, 24, -4], "size": [8, 8, 8], "inflate": 1, "uv": [0, 0]},
-						{"origin": [-4, 30, -5], "size": [8, 4, 5], "inflate": 1.25, "pivot": [-1, 30, -4], "rotation": [-25, 0, 0], "uv": [32, 3]}
+						{"origin": [-4, 30, -5], "size": [8, 4, 5], "inflate": 1.25, "pivot": [-1, 30, -4], "rotation": [-25, 0, 0], "uv": [32, 3]},
+						{"origin": [-4, 24, -4], "size": [8, 8, 8], "inflate": 1, "uv": [0, 0]}
 					]
 				},
 				{
@@ -47,49 +47,39 @@
 				},
 				{
 					"name": "bipedRightArm",
-					"pivot": [-4, 22, 0]
+					"pivot": [-5, 22, 0]
 				},
 				{
 					"name": "armorRightArm",
 					"parent": "bipedRightArm",
-					"pivot": [-4, 22, 0],
+					"pivot": [-5, 22, 0],
 					"cubes": [
 						{"origin": [-8, 12, -2], "size": [4, 12, 4], "inflate": 1, "uv": [95, 34], "mirror": true}
 					]
 				},
 				{
 					"name": "bipedLeftArm",
-					"pivot": [4, 22, 0]
+					"pivot": [5, 22, 0]
 				},
 				{
 					"name": "armorLeftArm",
 					"parent": "bipedLeftArm",
-					"pivot": [4, 22, 0],
+					"pivot": [5, 22, 0],
 					"cubes": [
 						{"origin": [4, 12, -2], "size": [4, 12, 4], "inflate": 1, "uv": [112, 34]}
 					]
 				},
 				{
 					"name": "bipedLeftLeg",
-					"pivot": [2, 12, 0],
-					"cubes": [
-						{"origin": [0, 0, -2], "size": [4, 12, 4], "uv": [112, 48]}
-					]
+					"pivot": [2, 12, 0]
 				},
 				{
 					"name": "armorLeftLeg",
 					"parent": "bipedLeftLeg",
-					"pivot": [0, 0, 0],
-					"cubes": [
-						{"origin": [-0.1, 0, -2], "size": [4, 12, 4], "inflate": 0.75, "uv": [37, 48], "mirror": true},
-						{"origin": [-0.1, 0, -2], "size": [4, 12, 4], "inflate": 0.9, "uv": [37, 31], "mirror": true}
-					]
-				},
-				{
-					"name": "armorTunicLeftLeg",
-					"parent": "armorLeftLeg",
 					"pivot": [2, 12, 0],
 					"cubes": [
+						{"origin": [-0.1, 0, -2], "size": [4, 12, 4], "inflate": 0.9, "uv": [37, 31], "mirror": true},
+						{"origin": [-0.1, 0, -2], "size": [4, 12, 4], "inflate": 0.75, "uv": [37, 48], "mirror": true},
 						{"origin": [-0.1, 0, -2], "size": [4, 12, 4], "inflate": 0.5, "uv": [112, 17], "mirror": true}
 					]
 				},
@@ -111,14 +101,7 @@
 					"pivot": [-2, 12, 0],
 					"cubes": [
 						{"origin": [-3.9, 0, -2], "size": [4, 12, 4], "inflate": 0.75, "uv": [54, 48]},
-						{"origin": [-3.9, 0, -2], "size": [4, 12, 4], "inflate": 0.9, "uv": [54, 31]}
-					]
-				},
-				{
-					"name": "armorTunicRightLeg",
-					"parent": "armorRightLeg",
-					"pivot": [-2, 12, 0],
-					"cubes": [
+						{"origin": [-3.9, 0, -2], "size": [4, 12, 4], "inflate": 0.9, "uv": [54, 31]},
 						{"origin": [-3.9, 0, -2], "size": [4, 12, 4], "inflate": 0.5, "uv": [95, 17]}
 					]
 				},
@@ -128,6 +111,18 @@
 					"pivot": [-2, 12, 0],
 					"cubes": [
 						{"origin": [-3.9, 0, -2], "size": [4, 12, 4], "inflate": 1, "uv": [0, 48]}
+					]
+				},
+				{
+					"name": "bippedWaist",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "armorWaist",
+					"parent": "bippedWaist",
+					"pivot": [0, 24, 0],
+					"cubes": [
+						{"origin": [-4, 12, -2], "size": [8, 12, 4], "inflate": 1.1, "uv": [1, 28]}
 					]
 				}
 			]

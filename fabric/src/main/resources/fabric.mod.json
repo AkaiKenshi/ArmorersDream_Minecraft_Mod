@@ -22,7 +22,7 @@
       "com.akaikenshi.fabric.client.ArmorersDreamModFabricClient"
     ],
     "fabric-datagen": [
-      "com.akaikenshi.fabric.data.ArmorersDreamDataGenerator"
+      "com.akaikenshi.fabric.ArmorersDreamDataGenerator"
     ]
   },
   "mixins": [
