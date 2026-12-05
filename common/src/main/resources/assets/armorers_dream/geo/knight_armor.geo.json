@@ -34,7 +34,7 @@
 					"pivot": [0, 24, 0],
 					"cubes": [
 						{"origin": [-4, 12, -2], "size": [8, 12, 4], "inflate": 1.01, "uv": [69, 0]},
-						{"origin": [-4, 20, -2.75], "size": [8, 4, 2], "inflate": 0.77, "uv": [68, 16]}
+						{"origin": [-4, 20, -2.75], "size": [8, 4, 2], "inflate": 0.9, "uv": [68, 16]}
 					]
 				},
 				{
@@ -55,6 +55,18 @@
 					"pivot": [-5, 22, 0],
 					"cubes": [
 						{"origin": [-8, 12, -2], "size": [4, 12, 4], "inflate": 1, "uv": [95, 34], "mirror": true}
+					]
+				},
+				{
+					"name": "bipedWaist",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "armorWaist",
+					"parent": "bipedWaist",
+					"pivot": [0, 24, 0],
+					"cubes": [
+						{"origin": [-4, 12, -2], "size": [8, 12, 4], "inflate": 0.7, "uv": [1, 28]}
 					]
 				},
 				{
@@ -111,18 +123,6 @@
 					"pivot": [-2, 12, 0],
 					"cubes": [
 						{"origin": [-3.9, 0, -2], "size": [4, 12, 4], "inflate": 1, "uv": [0, 48]}
-					]
-				},
-				{
-					"name": "bippedWaist",
-					"pivot": [0, 0, 0]
-				},
-				{
-					"name": "armorWaist",
-					"parent": "bippedWaist",
-					"pivot": [0, 24, 0],
-					"cubes": [
-						{"origin": [-4, 12, -2], "size": [8, 12, 4], "inflate": 1.1, "uv": [1, 28]}
 					]
 				}
 			]
