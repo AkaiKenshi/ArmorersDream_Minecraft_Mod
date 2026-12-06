@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.rpg_foundation.armor_api.client.ArmorRenderContext;
 import net.rpg_foundation.armor_api.client.ArmorRenderLayer;
@@ -26,14 +27,14 @@ public class ArmorersDreamClient {
                 (stack, tintIndex) -> tintIndex == 0
                         ? FastColor.ARGB32.opaque(DyedItemColor.getOrDefault(stack, 0xFFFFFF))
                         : -1,
-                ArmorersDreamItems.IRON_KNIGHT_ARMOR_CHESTPLATE,
-                ArmorersDreamItems.IRON_KNIGHT_ARMOR_LEGGINGS,
-                ArmorersDreamItems.GOLDEN_KNIGHT_ARMOR_CHESTPLATE,
-                ArmorersDreamItems.GOLDEN_KNIGHT_ARMOR_LEGGINGS,
-                ArmorersDreamItems.DIAMOND_KNIGHT_ARMOR_CHESTPLATE,
-                ArmorersDreamItems.DIAMOND_KNIGHT_ARMOR_LEGGINGS,
-                ArmorersDreamItems.NETHERITE_KNIGHT_ARMOR_CHESTPLATE,
-                ArmorersDreamItems.NETHERITE_KNIGHT_ARMOR_LEGGINGS
+                ArmorersDreamItems.IRON_KNIGHT_ARMOR.chestplate(),
+                ArmorersDreamItems.IRON_KNIGHT_ARMOR.leggings(),
+                ArmorersDreamItems.GOLDEN_KNIGHT_ARMOR.chestplate(),
+                ArmorersDreamItems.GOLDEN_KNIGHT_ARMOR.leggings(),
+                ArmorersDreamItems.DIAMOND_KNIGHT_ARMOR.chestplate(),
+                ArmorersDreamItems.DIAMOND_KNIGHT_ARMOR.leggings(),
+                ArmorersDreamItems.NETHERITE_KNIGHT_ARMOR.chestplate(),
+                ArmorersDreamItems.NETHERITE_KNIGHT_ARMOR.leggings()
         );
     }
 
@@ -45,106 +46,91 @@ public class ArmorersDreamClient {
         ResourceLocation knightArmorDiamond = ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, "textures/armor/knight_armor_diamond.png");
         ResourceLocation knightArmorNetherite = ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, "textures/armor/knight_armor_netherite.png");
 
-        ArmorRenderers.register(
-                GeoArmorRenderer.of(model, knightArmorTunic)
-                        .layer(new ArmorRenderLayer() {
-                            @Override
-                            public void render(ArmorRenderContext ctx) {
-                                var vc = ItemRenderer.getArmorFoilBuffer(
-                                        ctx.vertexConsumers(),
-                                        RenderType.armorCutoutNoCull(knightArmorIron),
-                                        ctx.stack().hasFoil()
-                                );
-                                ctx.model().renderToBuffer(
-                                        ctx.matrices(),
-                                        vc,
-                                        ctx.light(),
-                                        OverlayTexture.NO_OVERLAY,
-                                        0xFFFFFFFF
-                                );
-                            }
-                        }),
-                ArmorersDreamItems.IRON_KNIGHT_ARMOR_HELMET.get(),
-                ArmorersDreamItems.IRON_KNIGHT_ARMOR_CHESTPLATE.get(),
-                ArmorersDreamItems.IRON_KNIGHT_ARMOR_LEGGINGS.get(),
-                ArmorersDreamItems.IRON_KNIGHT_ARMOR_BOOTS.get()
+        registerKnightArmorSet(
+                model, knightArmorTunic, knightArmorIron,
+                ArmorersDreamItems.IRON_KNIGHT_ARMOR.helmet().get(),
+                ArmorersDreamItems.IRON_KNIGHT_ARMOR.chestplate().get(),
+                ArmorersDreamItems.IRON_KNIGHT_ARMOR.leggings().get(),
+                ArmorersDreamItems.IRON_KNIGHT_ARMOR.boots().get()
         );
 
-        ArmorRenderers.register(
-                GeoArmorRenderer.of(model, knightArmorTunic)
-                        .layer(new ArmorRenderLayer() {
-                            @Override
-                            public void render(ArmorRenderContext ctx) {
-                                var vc = ItemRenderer.getArmorFoilBuffer(
-                                        ctx.vertexConsumers(),
-                                        RenderType.armorCutoutNoCull(knightArmorGold),
-                                        ctx.stack().hasFoil()
-                                );
-                                ctx.model().renderToBuffer(
-                                        ctx.matrices(),
-                                        vc,
-                                        ctx.light(),
-                                        OverlayTexture.NO_OVERLAY,
-                                        0xFFFFFFFF
-                                );
-                            }
-                        }),
-                ArmorersDreamItems.GOLDEN_KNIGHT_ARMOR_HELMET.get(),
-                ArmorersDreamItems.GOLDEN_KNIGHT_ARMOR_CHESTPLATE.get(),
-                ArmorersDreamItems.GOLDEN_KNIGHT_ARMOR_LEGGINGS.get(),
-                ArmorersDreamItems.GOLDEN_KNIGHT_ARMOR_BOOTS.get()
+        registerKnightArmorSet(
+                model, knightArmorTunic, knightArmorGold,
+                ArmorersDreamItems.GOLDEN_KNIGHT_ARMOR.helmet().get(),
+                ArmorersDreamItems.GOLDEN_KNIGHT_ARMOR.chestplate().get(),
+                ArmorersDreamItems.GOLDEN_KNIGHT_ARMOR.leggings().get(),
+                ArmorersDreamItems.GOLDEN_KNIGHT_ARMOR.boots().get()
         );
 
-        ArmorRenderers.register(
-                GeoArmorRenderer.of(model, knightArmorTunic)
-                        .layer(new ArmorRenderLayer() {
-                            @Override
-                            public void render(ArmorRenderContext ctx) {
-                                var vc = ItemRenderer.getArmorFoilBuffer(
-                                        ctx.vertexConsumers(),
-                                        RenderType.armorCutoutNoCull(knightArmorDiamond),
-                                        ctx.stack().hasFoil()
-                                );
-                                ctx.model().renderToBuffer(
-                                        ctx.matrices(),
-                                        vc,
-                                        ctx.light(),
-                                        OverlayTexture.NO_OVERLAY,
-                                        0xFFFFFFFF
-                                );
-                            }
-                        }),
-                ArmorersDreamItems.DIAMOND_KNIGHT_ARMOR_HELMET.get(),
-                ArmorersDreamItems.DIAMOND_KNIGHT_ARMOR_CHESTPLATE.get(),
-                ArmorersDreamItems.DIAMOND_KNIGHT_ARMOR_LEGGINGS.get(),
-                ArmorersDreamItems.DIAMOND_KNIGHT_ARMOR_BOOTS.get()
+        registerKnightArmorSet(
+                model, knightArmorTunic, knightArmorDiamond,
+                ArmorersDreamItems.DIAMOND_KNIGHT_ARMOR.helmet().get(),
+                ArmorersDreamItems.DIAMOND_KNIGHT_ARMOR.chestplate().get(),
+                ArmorersDreamItems.DIAMOND_KNIGHT_ARMOR.leggings().get(),
+                ArmorersDreamItems.DIAMOND_KNIGHT_ARMOR.boots().get()
         );
 
-        ArmorRenderers.register(
-                GeoArmorRenderer.of(model, knightArmorTunic)
-                        .layer(new ArmorRenderLayer() {
-                            @Override
-                            public void render(ArmorRenderContext ctx) {
-                                var vc = ItemRenderer.getArmorFoilBuffer(
-                                        ctx.vertexConsumers(),
-                                        RenderType.armorCutoutNoCull(knightArmorNetherite),
-                                        ctx.stack().hasFoil()
-                                );
-                                ctx.model().renderToBuffer(
-                                        ctx.matrices(),
-                                        vc,
-                                        ctx.light(),
-                                        OverlayTexture.NO_OVERLAY,
-                                        0xFFFFFFFF
-                                );
-                            }
-                        }),
-                ArmorersDreamItems.NETHERITE_KNIGHT_ARMOR_HELMET.get(),
-                ArmorersDreamItems.NETHERITE_KNIGHT_ARMOR_CHESTPLATE.get(),
-                ArmorersDreamItems.NETHERITE_KNIGHT_ARMOR_LEGGINGS.get(),
-                ArmorersDreamItems.NETHERITE_KNIGHT_ARMOR_BOOTS.get()
+        registerKnightArmorSet(
+                model, knightArmorTunic, knightArmorNetherite,
+                ArmorersDreamItems.NETHERITE_KNIGHT_ARMOR.helmet().get(),
+                ArmorersDreamItems.NETHERITE_KNIGHT_ARMOR.chestplate().get(),
+                ArmorersDreamItems.NETHERITE_KNIGHT_ARMOR.leggings().get(),
+                ArmorersDreamItems.NETHERITE_KNIGHT_ARMOR.boots().get()
         );
     }
 
-
+    private static void registerKnightArmorSet(
+            ResourceLocation model,
+            ResourceLocation tunicTexture,
+            ResourceLocation metalTexture,
+            Item helmet,
+            Item chestplate,
+            Item leggings,
+            Item boots
+    ) {
+        ArmorRenderers.register(
+                GeoArmorRenderer.of(model, tunicTexture)
+                        .layer(new ArmorRenderLayer() {
+                            @Override
+                            public void render(ArmorRenderContext ctx) {
+                                int tunicColor = FastColor.ARGB32.opaque(
+                                        DyedItemColor.getOrDefault(ctx.stack(), 0xFFFFFF)
+                                );
+                                var vc = ItemRenderer.getArmorFoilBuffer(
+                                        ctx.vertexConsumers(),
+                                        RenderType.armorCutoutNoCull(tunicTexture),
+                                        ctx.stack().hasFoil()
+                                );
+                                ctx.model().renderToBuffer(
+                                        ctx.matrices(),
+                                        vc,
+                                        ctx.light(),
+                                        OverlayTexture.NO_OVERLAY,
+                                        tunicColor
+                                );
+                            }
+                        })
+                        .layer(new ArmorRenderLayer() {
+                            @Override
+                            public void render(ArmorRenderContext ctx) {
+                                var vc = ItemRenderer.getArmorFoilBuffer(
+                                        ctx.vertexConsumers(),
+                                        RenderType.armorCutoutNoCull(metalTexture),
+                                        ctx.stack().hasFoil()
+                                );
+                                ctx.model().renderToBuffer(
+                                        ctx.matrices(),
+                                        vc,
+                                        ctx.light(),
+                                        OverlayTexture.NO_OVERLAY,
+                                        0xFFFFFFFF
+                                );
+                            }
+                        }),
+                helmet,
+                chestplate,
+                leggings,
+                boots
+        );
+    }
 }

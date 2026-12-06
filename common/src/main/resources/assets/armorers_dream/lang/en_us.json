@@ -1,10 +1,27 @@
 {
   "item.armorers_dream.iron_armor_plating": "Armor Iron Plating",
+  "item.armorers_dream.gold_armor_plating": "Armor Gold Plating",
+  "item.armorers_dream.cut_diamond": "Cut Diamond",
 
-  "item.armorers_dream.iron_knight_armor_boots": "Iron Knight Armor Boots",
-  "item.armorers_dream.iron_knight_armor_chestplate": "Iron Knight Armor Chestplate",
   "item.armorers_dream.iron_knight_armor_helmet": "Iron Knight Armor helmet",
-  "item.armorers_dream.iron_knight_armor_leggins": "Iron Knight Armor leggings",
+  "item.armorers_dream.iron_knight_armor_chestplate": "Iron Knight Armor Chestplate",
+  "item.armorers_dream.iron_knight_armor_leggings": "Iron Knight Armor leggings",
+  "item.armorers_dream.iron_knight_armor_boots": "Iron Knight Armor Boots",
+
+  "item.armorers_dream.golden_knight_armor_helmet": "Golden Knight Armor helmet",
+  "item.armorers_dream.golden_knight_armor_chestplate": "Golden Knight Armor Chestplate",
+  "item.armorers_dream.golden_knight_armor_leggings": "Golden Knight Armor leggings",
+  "item.armorers_dream.golden_knight_armor_boots": "Golden Knight Armor Boots",
+
+  "item.armorers_dream.diamond_knight_armor_helmet": "Diamond Knight Armor helmet",
+  "item.armorers_dream.diamond_knight_armor_chestplate": "Diamond Knight Armor Chestplate",
+  "item.armorers_dream.diamond_knight_armor_leggings": "Diamond Knight Armor leggings",
+  "item.armorers_dream.diamond_knight_armor_boots": "Diamond Knight Armor Boots",
+
+  "item.armorers_dream.netherite_knight_armor_helmet": "Netherite Knight Armor helmet",
+  "item.armorers_dream.netherite_knight_armor_chestplate": "Netherite Knight Armor Chestplate",
+  "item.armorers_dream.netherite_knight_armor_leggings": "Netherite Knight Armor leggings",
+  "item.armorers_dream.netherite_knight_armor_boots": "Netherite Knight Armor Boots",
 
 
   "category.armorers_tab": "Armorers Dream"
