@@ -10,83 +10,58 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.DyedItemColor;
+import net.minecraft.world.level.ItemLike;
 import net.rpg_foundation.armor_api.client.ArmorRenderContext;
 import net.rpg_foundation.armor_api.client.ArmorRenderLayer;
 import net.rpg_foundation.armor_api.client.ArmorRenderers;
 import net.rpg_foundation.armor_api.client.GeoArmorRenderer;
 
+import java.util.function.Supplier;
+
 public class ArmorersDreamClient {
 
     public static void init() {
-        ArmorModelAPIRegister();
-        DyedColorItemRegister();
+        armorModelAPIRegister();
+        dyedColorItemRegister();
     }
 
-    private static void DyedColorItemRegister() {
+    public static void dyedColorItemRegister() {
+        @SuppressWarnings("unchecked")
+        Supplier<? extends ItemLike>[] dyeableItems = ArmorersDreamItems.ARMOR_SETS.stream()
+                .flatMap(set -> set.getAllDyeableArmorPieces().stream())
+                .toArray(Supplier[]::new);
+
         ColorHandlerRegistry.registerItemColors(
                 (stack, tintIndex) -> tintIndex == 0
                         ? FastColor.ARGB32.opaque(DyedItemColor.getOrDefault(stack, 0xFFFFFF))
                         : -1,
-                ArmorersDreamItems.IRON_KNIGHT_ARMOR.chestplate(),
-                ArmorersDreamItems.IRON_KNIGHT_ARMOR.leggings(),
-                ArmorersDreamItems.GOLDEN_KNIGHT_ARMOR.chestplate(),
-                ArmorersDreamItems.GOLDEN_KNIGHT_ARMOR.leggings(),
-                ArmorersDreamItems.DIAMOND_KNIGHT_ARMOR.chestplate(),
-                ArmorersDreamItems.DIAMOND_KNIGHT_ARMOR.leggings(),
-                ArmorersDreamItems.NETHERITE_KNIGHT_ARMOR.chestplate(),
-                ArmorersDreamItems.NETHERITE_KNIGHT_ARMOR.leggings()
+                dyeableItems
         );
     }
 
-    private static void ArmorModelAPIRegister() {
-        ResourceLocation model = ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, "geo/knight_armor.geo.json");
-        ResourceLocation knightArmorTunic = ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, "textures/armor/knight_armor_tunic.png");
-        ResourceLocation knightArmorIron = ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, "textures/armor/knight_armor_iron.png");
-        ResourceLocation knightArmorGold = ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, "textures/armor/knight_armor_gold.png");
-        ResourceLocation knightArmorDiamond = ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, "textures/armor/knight_armor_diamond.png");
-        ResourceLocation knightArmorNetherite = ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, "textures/armor/knight_armor_netherite.png");
+    public static void armorModelAPIRegister() {
 
-        registerKnightArmorSet(
-                model, knightArmorTunic, knightArmorIron,
-                ArmorersDreamItems.IRON_KNIGHT_ARMOR.helmet().get(),
-                ArmorersDreamItems.IRON_KNIGHT_ARMOR.chestplate().get(),
-                ArmorersDreamItems.IRON_KNIGHT_ARMOR.leggings().get(),
-                ArmorersDreamItems.IRON_KNIGHT_ARMOR.boots().get()
-        );
+        for (var armorSet : ArmorersDreamItems.ARMOR_SETS) {
+            ResourceLocation armorModel = ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, "geo/" + armorSet.style() + "_armor.geo.json");
+            ResourceLocation tunicTexture = ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, "textures/armor/" + armorSet.style() + "_armor_tunic.png");
+            ResourceLocation metalTexture = ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, "textures/armor/" + armorSet.style() + "_armor_" + armorSet.tier() + ".png");
 
-        registerKnightArmorSet(
-                model, knightArmorTunic, knightArmorGold,
-                ArmorersDreamItems.GOLDEN_KNIGHT_ARMOR.helmet().get(),
-                ArmorersDreamItems.GOLDEN_KNIGHT_ARMOR.chestplate().get(),
-                ArmorersDreamItems.GOLDEN_KNIGHT_ARMOR.leggings().get(),
-                ArmorersDreamItems.GOLDEN_KNIGHT_ARMOR.boots().get()
-        );
+            registerArmorSetModel(
+                    armorModel, tunicTexture, metalTexture,
+                    armorSet.helmet().get(),
+                    armorSet.chestplate().get(),
+                    armorSet.leggings().get(),
+                    armorSet.boots().get()
+            );
+        }
 
-        registerKnightArmorSet(
-                model, knightArmorTunic, knightArmorDiamond,
-                ArmorersDreamItems.DIAMOND_KNIGHT_ARMOR.helmet().get(),
-                ArmorersDreamItems.DIAMOND_KNIGHT_ARMOR.chestplate().get(),
-                ArmorersDreamItems.DIAMOND_KNIGHT_ARMOR.leggings().get(),
-                ArmorersDreamItems.DIAMOND_KNIGHT_ARMOR.boots().get()
-        );
-
-        registerKnightArmorSet(
-                model, knightArmorTunic, knightArmorNetherite,
-                ArmorersDreamItems.NETHERITE_KNIGHT_ARMOR.helmet().get(),
-                ArmorersDreamItems.NETHERITE_KNIGHT_ARMOR.chestplate().get(),
-                ArmorersDreamItems.NETHERITE_KNIGHT_ARMOR.leggings().get(),
-                ArmorersDreamItems.NETHERITE_KNIGHT_ARMOR.boots().get()
-        );
     }
 
-    private static void registerKnightArmorSet(
+    private static void registerArmorSetModel(
             ResourceLocation model,
             ResourceLocation tunicTexture,
             ResourceLocation metalTexture,
-            Item helmet,
-            Item chestplate,
-            Item leggings,
-            Item boots
+            Item helmet, Item chestplate, Item leggings, Item boots
     ) {
         ArmorRenderers.register(
                 GeoArmorRenderer.of(model, tunicTexture)
@@ -127,10 +102,7 @@ public class ArmorersDreamClient {
                                 );
                             }
                         }),
-                helmet,
-                chestplate,
-                leggings,
-                boots
+                helmet, chestplate, leggings, boots
         );
     }
 }

@@ -3,14 +3,20 @@ package com.akaikenshi.neoforge.client;
 import com.akaikenshi.ArmorersDreamMod;
 import com.akaikenshi.client.ArmorersDreamClient;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
-@EventBusSubscriber(modid = ArmorersDreamMod.MOD_ID, value = Dist.CLIENT)
+@Mod(value = ArmorersDreamMod.MOD_ID, dist = Dist.CLIENT)
 public class ArmorersDreamNeoForgeClient {
-    @SubscribeEvent
-    public static void onClientSetup(FMLClientSetupEvent event){
-        ArmorersDreamClient.init();
+
+    public ArmorersDreamNeoForgeClient(IEventBus modBus) {
+        ArmorersDreamClient.dyedColorItemRegister();
+
+        modBus.addListener(ArmorersDreamNeoForgeClient::onClientSetup);
+    }
+
+    private static void onClientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(ArmorersDreamClient::armorModelAPIRegister);
     }
 }
