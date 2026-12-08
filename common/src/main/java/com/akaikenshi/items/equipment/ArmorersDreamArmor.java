@@ -37,6 +37,13 @@ public class ArmorersDreamArmor {
     public static final RegistrySupplier<ArmorMaterial> DIAMOND_ARCHER_ARMOR = registerArmorMaterial("diamond_archer", 3, 6, 8, 3, 11, 10, SoundEvents.ARMOR_EQUIP_DIAMOND, () -> Ingredient.of(Items.DIAMOND), "diamond_archer_armor", 2.0F, 0.0F);
     public static final RegistrySupplier<ArmorMaterial> NETHERITE_ARCHER_ARMOR = registerArmorMaterial("netherite_archer", 3, 6, 8, 3, 11, 15, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Ingredient.of(Items.NETHERITE_INGOT), "netherite_archer_armor", 3.0F, 0.1F);
 
+    // Paladin Armor
+    // temporary stats will change in the future
+    public static final RegistrySupplier<ArmorMaterial> IRON_PALADIN_ARMOR = registerArmorMaterial("iron_paladin", 2, 5, 6, 2, 5, 9, SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.of(Items.IRON_INGOT), "iron_paladin_armor", 0.0F, 0.0F);
+    public static final RegistrySupplier<ArmorMaterial> GOLDEN_PALADIN_ARMOR = registerArmorMaterial("golden_paladin", 1, 3, 5, 2, 7, 25, SoundEvents.ARMOR_EQUIP_GOLD, () -> Ingredient.of(Items.GOLD_INGOT), "gold_paladin_armor", 0.0F, 0.0F);
+    public static final RegistrySupplier<ArmorMaterial> DIAMOND_PALADIN_ARMOR = registerArmorMaterial("diamond_paladin", 3, 6, 8, 3, 11, 10, SoundEvents.ARMOR_EQUIP_DIAMOND, () -> Ingredient.of(Items.DIAMOND), "diamond_paladin_armor", 2.0F, 0.0F);
+    public static final RegistrySupplier<ArmorMaterial> NETHERITE_PALADIN_ARMOR = registerArmorMaterial("netherite_paladin", 3, 6, 8, 3, 11, 15, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Ingredient.of(Items.NETHERITE_INGOT), "netherite_paladin_armor", 3.0F, 0.1F);
+
     public static void initArmorersDream() {
         ARMOR_MATERIALS.register();
     }

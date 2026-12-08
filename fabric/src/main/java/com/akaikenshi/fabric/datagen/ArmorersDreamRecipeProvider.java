@@ -65,6 +65,18 @@ public class ArmorersDreamRecipeProvider extends FabricRecipeProvider {
         buildArmorSetRecipe(ArmorersDreamItems.GOLDEN_ARCHER_ARMOR, archerRecipePatterns, Items.GOLD_INGOT, ArmorersDreamItems.GOLD_ARMOR_PLATING.get(), recipeOutput);
         buildArmorSetRecipe(ArmorersDreamItems.DIAMOND_ARCHER_ARMOR, archerRecipePatterns, Items.DIAMOND, ArmorersDreamItems.CUT_DIAMOND.get(), recipeOutput);
         buildNethirteArmorSetRecipe(ArmorersDreamItems.DIAMOND_ARCHER_ARMOR, ArmorersDreamItems.NETHERITE_ARCHER_ARMOR, recipeOutput);
+    
+        SetPatterns paladinRecipePatterns = new SetPatterns(
+                List.of("PXP", "P P"),
+                List.of("P P", "PXP", "WWW"),
+                List.of("PXP","P P","W W"),
+                List.of("P P","P P")
+        );
+
+        buildArmorSetRecipe(ArmorersDreamItems.IRON_PALADIN_ARMOR, paladinRecipePatterns, Items.IRON_INGOT, ArmorersDreamItems.IRON_ARMOR_PLATING.get(), recipeOutput);
+        buildArmorSetRecipe(ArmorersDreamItems.GOLDEN_PALADIN_ARMOR, paladinRecipePatterns, Items.GOLD_INGOT, ArmorersDreamItems.GOLD_ARMOR_PLATING.get(), recipeOutput);
+        buildArmorSetRecipe(ArmorersDreamItems.DIAMOND_PALADIN_ARMOR, paladinRecipePatterns, Items.DIAMOND, ArmorersDreamItems.CUT_DIAMOND.get(), recipeOutput);
+        buildNethirteArmorSetRecipe(ArmorersDreamItems.DIAMOND_PALADIN_ARMOR, ArmorersDreamItems.NETHERITE_PALADIN_ARMOR, recipeOutput);
     }
 
     private void buildArmorSetRecipe(ArmorersDreamItems.ArmorSet armorSet, SetPatterns recipes, Item ingot, Item plating, RecipeOutput recipeOutput) {
@@ -83,8 +95,10 @@ public class ArmorersDreamRecipeProvider extends FabricRecipeProvider {
             if (currentRecipe.stream().anyMatch(line -> line.indexOf('W') >= 0)) {
                 recipe.define('W', ItemTags.WOOL);
             }
-            recipe.define('X', ingot)
-                    .define('P', plating)
+            if (currentRecipe.stream().anyMatch(line -> line.indexOf('X') >= 0)) {
+                recipe.define('X', ingot);
+            }
+            recipe.define('P', plating)
                     .unlockedBy(getHasName(plating), has(plating))
                     .save(recipeOutput);
         }

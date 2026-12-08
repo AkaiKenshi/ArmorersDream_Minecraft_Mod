@@ -37,6 +37,12 @@ public class ArmorersDreamItems {
     public static final ArmorSet DIAMOND_ARCHER_ARMOR = registerArmorSet("diamond", "archer", List.of(ArmorItem.Type.CHESTPLATE, ArmorItem.Type.LEGGINGS), ArmorersDreamArmor.DIAMOND_ARCHER_ARMOR, 33);
     public static final ArmorSet NETHERITE_ARCHER_ARMOR = registerArmorSet("netherite", "archer", List.of(ArmorItem.Type.CHESTPLATE, ArmorItem.Type.LEGGINGS), ArmorersDreamArmor.NETHERITE_ARCHER_ARMOR, 37, Item.Properties::fireResistant);
 
+    //paladin armor
+    public static final ArmorSet IRON_PALADIN_ARMOR = registerArmorSet("iron", "paladin", List.of(ArmorItem.Type.CHESTPLATE, ArmorItem.Type.LEGGINGS), ArmorersDreamArmor.IRON_PALADIN_ARMOR, 15);
+    public static final ArmorSet GOLDEN_PALADIN_ARMOR = registerArmorSet("golden", "paladin", List.of(ArmorItem.Type.CHESTPLATE, ArmorItem.Type.LEGGINGS), ArmorersDreamArmor.GOLDEN_PALADIN_ARMOR, 7);
+    public static final ArmorSet DIAMOND_PALADIN_ARMOR = registerArmorSet("diamond", "paladin", List.of(ArmorItem.Type.CHESTPLATE, ArmorItem.Type.LEGGINGS), ArmorersDreamArmor.DIAMOND_PALADIN_ARMOR, 33);
+    public static final ArmorSet NETHERITE_PALADIN_ARMOR = registerArmorSet("netherite", "paladin", List.of(ArmorItem.Type.CHESTPLATE, ArmorItem.Type.LEGGINGS), ArmorersDreamArmor.NETHERITE_PALADIN_ARMOR, 37, Item.Properties::fireResistant);
+
     public static void initItems() {
         ITEMS.register();
     }
