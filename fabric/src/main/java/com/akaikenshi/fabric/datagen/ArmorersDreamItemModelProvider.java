@@ -2,6 +2,7 @@ package com.akaikenshi.fabric.datagen;
 
 import com.akaikenshi.ArmorersDreamMod;
 import com.akaikenshi.items.ArmorersDreamItems;
+import com.akaikenshi.items.equipment.ArmorersDreamArmor;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
@@ -27,7 +28,7 @@ public class ArmorersDreamItemModelProvider extends FabricModelProvider {
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerator) {
 
-        for (var armorSet : ArmorersDreamItems.ARMOR_SETS){
+        for (var armorSet : ArmorersDreamArmor.ARMOR_SETS){
             for (var armorPiece : armorSet.getAllArmorPieces()) {
                 if (armorSet.dyeableSlots().contains(((ArmorItem) armorPiece.get()).getType()))
                     generateTwoLayerItem(armorPiece, ((ArmorItem) armorPiece.get()).getType().getName(), armorSet , itemModelGenerator);
@@ -41,7 +42,7 @@ public class ArmorersDreamItemModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(ArmorersDreamItems.CUT_DIAMOND.get(), ModelTemplates.FLAT_ITEM);
     }
 
-    private static void generateTwoLayerItem(RegistrySupplier<Item> item, String piece, ArmorersDreamItems.ArmorSet armorSet, ItemModelGenerators itemModelGenerator) {
-        ModelTemplates.TWO_LAYERED_ITEM.create(ModelLocationUtils.getModelLocation(item.get()), TextureMapping.layered(ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, "item/" + armorSet.style() + "_tunic_" + piece), ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, "item/" + armorSet.tier() + "_" + armorSet.style() + "_" + piece)), itemModelGenerator.output);
+    private static void generateTwoLayerItem(RegistrySupplier<Item> item, String piece, ArmorersDreamArmor.ArmorSet armorSet, ItemModelGenerators itemModelGenerator) {
+        ModelTemplates.TWO_LAYERED_ITEM.create(ModelLocationUtils.getModelLocation(item.get()), TextureMapping.layered(ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, "item/" + armorSet.style().id + "_tunic_" + piece), ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, "item/" + armorSet.tier().id + "_" + armorSet.style().id + "_" + piece)), itemModelGenerator.output);
     }
 }

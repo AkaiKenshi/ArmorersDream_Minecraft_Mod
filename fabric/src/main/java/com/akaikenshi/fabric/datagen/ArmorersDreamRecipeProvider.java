@@ -1,6 +1,7 @@
 package com.akaikenshi.fabric.datagen;
 
 import com.akaikenshi.items.ArmorersDreamItems;
+import com.akaikenshi.items.equipment.ArmorersDreamArmor;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.core.HolderLookup;
@@ -49,10 +50,11 @@ public class ArmorersDreamRecipeProvider extends FabricRecipeProvider {
                 List.of("P P", "X X")
         );
 
-        buildArmorSetRecipe(ArmorersDreamItems.IRON_KNIGHT_ARMOR, knightRecipePatterns,Items.IRON_INGOT, ArmorersDreamItems.IRON_ARMOR_PLATING.get(), recipeOutput);
-        buildArmorSetRecipe(ArmorersDreamItems.GOLDEN_KNIGHT_ARMOR, knightRecipePatterns,Items.GOLD_INGOT, ArmorersDreamItems.GOLD_ARMOR_PLATING.get(), recipeOutput);
-        buildArmorSetRecipe(ArmorersDreamItems.DIAMOND_KNIGHT_ARMOR, knightRecipePatterns, Items.DIAMOND, ArmorersDreamItems.CUT_DIAMOND.get(), recipeOutput);
-        buildNethirteArmorSetRecipe(ArmorersDreamItems.DIAMOND_KNIGHT_ARMOR, ArmorersDreamItems.NETHERITE_KNIGHT_ARMOR, recipeOutput);
+        buildArmorSetRecipe(ArmorersDreamArmor.KNIGHT_ARMOR.getTierSet(ArmorersDreamArmor.Tier.IRON), knightRecipePatterns, Items.IRON_INGOT, ArmorersDreamItems.IRON_ARMOR_PLATING.get(), recipeOutput);
+        buildArmorSetRecipe(ArmorersDreamArmor.KNIGHT_ARMOR.getTierSet(ArmorersDreamArmor.Tier.GOLDEN), knightRecipePatterns, Items.GOLD_INGOT, ArmorersDreamItems.GOLD_ARMOR_PLATING.get(), recipeOutput);
+        buildArmorSetRecipe(ArmorersDreamArmor.KNIGHT_ARMOR.getTierSet(ArmorersDreamArmor.Tier.DIAMOND), knightRecipePatterns,Items.DIAMOND, ArmorersDreamItems.CUT_DIAMOND.get(), recipeOutput);
+        buildNethirteArmorSetRecipe(ArmorersDreamArmor.KNIGHT_ARMOR.getTierSet(ArmorersDreamArmor.Tier.DIAMOND), ArmorersDreamArmor.KNIGHT_ARMOR.getTierSet(ArmorersDreamArmor.Tier.NETHERITE), recipeOutput);
+
 
         SetPatterns archerRecipePatterns = new SetPatterns(
                 List.of("XPX","X X"),
@@ -61,11 +63,11 @@ public class ArmorersDreamRecipeProvider extends FabricRecipeProvider {
                 List.of("X X","P P")
         );
 
-        buildArmorSetRecipe(ArmorersDreamItems.IRON_ARCHER_ARMOR, archerRecipePatterns, Items.IRON_INGOT, ArmorersDreamItems.IRON_ARMOR_PLATING.get(), recipeOutput);
-        buildArmorSetRecipe(ArmorersDreamItems.GOLDEN_ARCHER_ARMOR, archerRecipePatterns, Items.GOLD_INGOT, ArmorersDreamItems.GOLD_ARMOR_PLATING.get(), recipeOutput);
-        buildArmorSetRecipe(ArmorersDreamItems.DIAMOND_ARCHER_ARMOR, archerRecipePatterns, Items.DIAMOND, ArmorersDreamItems.CUT_DIAMOND.get(), recipeOutput);
-        buildNethirteArmorSetRecipe(ArmorersDreamItems.DIAMOND_ARCHER_ARMOR, ArmorersDreamItems.NETHERITE_ARCHER_ARMOR, recipeOutput);
-    
+        buildArmorSetRecipe(ArmorersDreamArmor.ARCHER_ARMOR.getTierSet(ArmorersDreamArmor.Tier.IRON), archerRecipePatterns, Items.IRON_INGOT, ArmorersDreamItems.IRON_ARMOR_PLATING.get(), recipeOutput);
+        buildArmorSetRecipe(ArmorersDreamArmor.ARCHER_ARMOR.getTierSet(ArmorersDreamArmor.Tier.GOLDEN), archerRecipePatterns, Items.GOLD_INGOT, ArmorersDreamItems.GOLD_ARMOR_PLATING.get(), recipeOutput);
+        buildArmorSetRecipe(ArmorersDreamArmor.ARCHER_ARMOR.getTierSet(ArmorersDreamArmor.Tier.DIAMOND), archerRecipePatterns,Items.DIAMOND, ArmorersDreamItems.CUT_DIAMOND.get(), recipeOutput);
+        buildNethirteArmorSetRecipe(ArmorersDreamArmor.ARCHER_ARMOR.getTierSet(ArmorersDreamArmor.Tier.DIAMOND), ArmorersDreamArmor.ARCHER_ARMOR.getTierSet(ArmorersDreamArmor.Tier.NETHERITE), recipeOutput);
+
         SetPatterns paladinRecipePatterns = new SetPatterns(
                 List.of("PXP", "P P"),
                 List.of("P P", "PXP", "WWW"),
@@ -73,13 +75,13 @@ public class ArmorersDreamRecipeProvider extends FabricRecipeProvider {
                 List.of("P P","P P")
         );
 
-        buildArmorSetRecipe(ArmorersDreamItems.IRON_PALADIN_ARMOR, paladinRecipePatterns, Items.IRON_INGOT, ArmorersDreamItems.IRON_ARMOR_PLATING.get(), recipeOutput);
-        buildArmorSetRecipe(ArmorersDreamItems.GOLDEN_PALADIN_ARMOR, paladinRecipePatterns, Items.GOLD_INGOT, ArmorersDreamItems.GOLD_ARMOR_PLATING.get(), recipeOutput);
-        buildArmorSetRecipe(ArmorersDreamItems.DIAMOND_PALADIN_ARMOR, paladinRecipePatterns, Items.DIAMOND, ArmorersDreamItems.CUT_DIAMOND.get(), recipeOutput);
-        buildNethirteArmorSetRecipe(ArmorersDreamItems.DIAMOND_PALADIN_ARMOR, ArmorersDreamItems.NETHERITE_PALADIN_ARMOR, recipeOutput);
+        buildArmorSetRecipe(ArmorersDreamArmor.PALADIN_ARMOR.getTierSet(ArmorersDreamArmor.Tier.IRON), paladinRecipePatterns, Items.IRON_INGOT, ArmorersDreamItems.IRON_ARMOR_PLATING.get(), recipeOutput);
+        buildArmorSetRecipe(ArmorersDreamArmor.PALADIN_ARMOR.getTierSet(ArmorersDreamArmor.Tier.GOLDEN), paladinRecipePatterns, Items.GOLD_INGOT, ArmorersDreamItems.GOLD_ARMOR_PLATING.get(), recipeOutput);
+        buildArmorSetRecipe(ArmorersDreamArmor.PALADIN_ARMOR.getTierSet(ArmorersDreamArmor.Tier.DIAMOND), paladinRecipePatterns,Items.DIAMOND, ArmorersDreamItems.CUT_DIAMOND.get(), recipeOutput);
+        buildNethirteArmorSetRecipe(ArmorersDreamArmor.PALADIN_ARMOR.getTierSet(ArmorersDreamArmor.Tier.DIAMOND), ArmorersDreamArmor.PALADIN_ARMOR.getTierSet(ArmorersDreamArmor.Tier.NETHERITE), recipeOutput);
     }
 
-    private void buildArmorSetRecipe(ArmorersDreamItems.ArmorSet armorSet, SetPatterns recipes, Item ingot, Item plating, RecipeOutput recipeOutput) {
+    private void buildArmorSetRecipe(ArmorersDreamArmor.ArmorSet armorSet, SetPatterns recipes, Item ingot, Item plating, RecipeOutput recipeOutput) {
         for (var armorPiece : armorSet.getAllArmorPieces()) {
             List<String> currentRecipe = switch (((ArmorItem) armorPiece.get()).getType()) {
                 case HELMET -> recipes.helmet;
@@ -104,7 +106,7 @@ public class ArmorersDreamRecipeProvider extends FabricRecipeProvider {
         }
     }
 
-    private void buildNethirteArmorSetRecipe(ArmorersDreamItems.ArmorSet diamondSet, ArmorersDreamItems.ArmorSet netheriteSet, RecipeOutput recipeOutput) {
+    private void buildNethirteArmorSetRecipe(ArmorersDreamArmor.ArmorSet diamondSet, ArmorersDreamArmor.ArmorSet netheriteSet, RecipeOutput recipeOutput) {
         for (int i = 0; i < netheriteSet.getAllArmorPieces().size(); i++) {
             SmithingTransformRecipeBuilder.smithing(
                     Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
