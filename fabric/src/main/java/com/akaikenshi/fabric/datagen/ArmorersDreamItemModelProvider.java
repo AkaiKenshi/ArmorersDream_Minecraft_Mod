@@ -43,6 +43,11 @@ public class ArmorersDreamItemModelProvider extends FabricModelProvider {
     }
 
     private static void generateTwoLayerItem(RegistrySupplier<Item> item, String piece, ArmorersDreamArmor.ArmorSet armorSet, ItemModelGenerators itemModelGenerator) {
-        ModelTemplates.TWO_LAYERED_ITEM.create(ModelLocationUtils.getModelLocation(item.get()), TextureMapping.layered(ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, "item/" + armorSet.style().id + "_tunic_" + piece), ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, "item/" + armorSet.tier().id + "_" + armorSet.style().id + "_" + piece)), itemModelGenerator.output);
+        ModelTemplates.TWO_LAYERED_ITEM.create(
+                ModelLocationUtils.getModelLocation(item.get()),
+                TextureMapping.layered(
+                        ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, "item/" + armorSet.style().id + "_tunic_" + piece),
+                        ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, "item/" + armorSet.tier().id + "_" + armorSet.style().id + "_" + piece)),
+                itemModelGenerator.output);
     }
 }

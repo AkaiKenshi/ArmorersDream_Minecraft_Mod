@@ -11,12 +11,12 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 public class ArmorersDreamNeoForgeClient {
 
     public ArmorersDreamNeoForgeClient(IEventBus modBus) {
-        ArmorersDreamClient.dyedColorItemRegister();
+        ArmorersDreamClient.registerDyedColorItem();
 
         modBus.addListener(ArmorersDreamNeoForgeClient::onClientSetup);
     }
 
     private static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(ArmorersDreamClient::armorModelAPIRegister);
+        event.enqueueWork(ArmorersDreamClient::registerArmorRenderers);
     }
 }

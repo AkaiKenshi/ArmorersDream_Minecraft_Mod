@@ -29,6 +29,7 @@ public class ArmorersDreamTagProvider extends FabricTagProvider.ItemTagProvider 
             getOrCreateTagBuilder(ItemTags.DURABILITY_ENCHANTABLE).add(piece.get());
             getOrCreateTagBuilder(ItemTags.EQUIPPABLE_ENCHANTABLE).add(piece.get());
             getOrCreateTagBuilder(ItemTags.VANISHING_ENCHANTABLE).add(piece.get());
+            getOrCreateTagBuilder(ItemTags.TRIMMABLE_ARMOR).add(piece.get());
         }
 
         for (var piece: armorSet.getAllDyeableArmorPieces()){

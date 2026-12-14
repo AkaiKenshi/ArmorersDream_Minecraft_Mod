@@ -22,7 +22,5 @@ public class ArmorersDreamsTab {
             )
     );
 
-    public static void initTabs(){
-        TABS.register();
-    }
+    public static void initTabs(){TABS.register();}
 }

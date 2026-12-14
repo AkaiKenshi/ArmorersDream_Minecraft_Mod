@@ -16,6 +16,7 @@ import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.ItemLike;
 
 import java.util.*;
 import java.util.function.Supplier;
@@ -48,19 +49,19 @@ public class ArmorersDreamArmor {
 
     private static Map<MaterialKey, ArmorStats> createDefaultStats() {
         Map<MaterialKey, ArmorStats> stats = new HashMap<>();
-        
+
         //temp stats
         stats.put(new MaterialKey(Tier.IRON, Style.KNIGHT), new ArmorStats(2, 5, 6, 2, 5));
         stats.put(new MaterialKey(Tier.GOLDEN, Style.KNIGHT), new ArmorStats(1, 3, 5, 2, 7));
         stats.put(new MaterialKey(Tier.DIAMOND, Style.KNIGHT), new ArmorStats(3, 6, 8, 3, 11));
         stats.put(new MaterialKey(Tier.NETHERITE, Style.KNIGHT), new ArmorStats(3, 6, 8, 3, 11));
-        
+
         //temp stats
         stats.put(new MaterialKey(Tier.IRON, Style.ARCHER), new ArmorStats(2, 5, 6, 2, 5));
         stats.put(new MaterialKey(Tier.GOLDEN, Style.ARCHER), new ArmorStats(1, 3, 5, 2, 7));
         stats.put(new MaterialKey(Tier.DIAMOND, Style.ARCHER), new ArmorStats(3, 6, 8, 3, 11));
         stats.put(new MaterialKey(Tier.NETHERITE, Style.ARCHER), new ArmorStats(3, 6, 8, 3, 11));
-        
+
         //temp stats
         stats.put(new MaterialKey(Tier.IRON, Style.PALADIN), new ArmorStats(2, 5, 6, 2, 5));
         stats.put(new MaterialKey(Tier.GOLDEN, Style.PALADIN), new ArmorStats(1, 3, 5, 2, 7));
@@ -69,6 +70,7 @@ public class ArmorersDreamArmor {
 
         return stats;
     }
+
     private static void registerArmorMaterialSet(Style style, Map<MaterialKey, ArmorStats> statsMap) {
         for (Tier tier : Tier.values()) {
             var key = new MaterialKey(tier, style);
@@ -94,12 +96,13 @@ public class ArmorersDreamArmor {
                 }),
                 tier.enchantability,
                 tier.equipSound,
-                tier.repairIngredient,
+                () -> Ingredient.of(tier.mainIngredient.get()),
                 List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, texturePath))),
                 tier.toughness,
                 tier.knockbackResistance
         ));
     }
+
     private static TieredArmorSet registerTieredArmorSet(Style style, List<Type> dyeableSlots) {
         Map<Tier, ArmorSet> sets = new EnumMap<>(Tier.class);
         for (Tier tier : Tier.values()) {
@@ -111,6 +114,7 @@ public class ArmorersDreamArmor {
         }
         return new TieredArmorSet(style, sets);
     }
+
     private static ArmorSet registerArmorSet(Tier tier, Style style, List<Type> dyeableSlots, RegistrySupplier<ArmorMaterial> material) {
         var armorSet = new ArmorSet(
                 style,
@@ -132,8 +136,13 @@ public class ArmorersDreamArmor {
                 tier.extraProperties.apply(ArmorersDreamItems.baseProperties().durability(armorType.getDurability(tier.durabilityFactor)))
         ));
     }
-    public record MaterialKey(Tier tier, Style style) {}
-    public record ArmorStats(int helmet, int chestplate, int leggings, int boots, int body) {}
+
+    public record MaterialKey(Tier tier, Style style) {
+    }
+
+    public record ArmorStats(int helmet, int chestplate, int leggings, int boots, int body) {
+    }
+
     public record TieredArmorSet(Style style, Map<Tier, ArmorSet> armorSets) {
         public ArmorSet getTierSet(Tier tier) {
             return armorSets.get(tier);
@@ -152,9 +161,11 @@ public class ArmorersDreamArmor {
         public List<RegistrySupplier<Item>> getAllArmorPieces() {
             return List.of(helmet, chestplate, leggings, boots);
         }
+
         public List<RegistrySupplier<Item>> getAllDyeableArmorPieces() {
             return dyeableSlots.stream().map(this::getPiece).toList();
         }
+
         public RegistrySupplier<Item> getPiece(Type slot) {
             return switch (slot) {
                 case HELMET -> helmet;
@@ -167,35 +178,42 @@ public class ArmorersDreamArmor {
     }
 
     public enum Tier {
-        IRON("iron", 15, 9, SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.of(Items.IRON_INGOT), 0.0f, 0.0f),
-        GOLDEN("golden", 7, 25, SoundEvents.ARMOR_EQUIP_GOLD, () -> Ingredient.of(Items.GOLD_INGOT), 0.0f, 0.0f),
-        DIAMOND("diamond", 33, 10, SoundEvents.ARMOR_EQUIP_DIAMOND, () -> Ingredient.of(Items.DIAMOND), 2.0f, 0.0f),
-        NETHERITE("netherite", 37, 15, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Ingredient.of(Items.NETHERITE_INGOT), 3.0f, 0.1f, Item.Properties::fireResistant);
+        IRON("iron", 15, 9, SoundEvents.ARMOR_EQUIP_IRON, () -> Items.IRON_INGOT, ArmorersDreamItems.IRON_ARMOR_PLATING::get, 0.0f, 0.0f),
+        GOLDEN("golden", 7, 25, SoundEvents.ARMOR_EQUIP_GOLD, () -> Items.GOLD_INGOT, ArmorersDreamItems.GOLD_ARMOR_PLATING::get, 0.0f, 0.0f),
+        DIAMOND("diamond", 33, 10, SoundEvents.ARMOR_EQUIP_DIAMOND, () -> Items.DIAMOND, ArmorersDreamItems.CUT_DIAMOND::get, 2.0f, 0.0f),
+        NETHERITE("netherite", 37, 15, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Items.NETHERITE_INGOT, 3.0f, 0.1f, Item.Properties::fireResistant);
 
         public final String id;
         public final int durabilityFactor;
         public final UnaryOperator<Item.Properties> extraProperties;
         public final int enchantability;
         public final Holder<SoundEvent> equipSound;
-        public final Supplier<Ingredient> repairIngredient;
+        public final Supplier<ItemLike> mainIngredient;
+        public final Supplier<ItemLike> secondaryIngredient;
         public final float toughness;
         public final float knockbackResistance;
 
-        Tier(String id, int durabilityFactor, int enchantability, Holder<SoundEvent> equipSound, Supplier<Ingredient> repairIngredient, float toughness, float knockbackResistance) {
-            this(id, durabilityFactor, enchantability, equipSound, repairIngredient, toughness, knockbackResistance, UnaryOperator.identity());
+        Tier(String id, int durabilityFactor, int enchantability, Holder<SoundEvent> equipSound, Supplier<ItemLike> repairIngredient, float toughness, float knockbackResistance, UnaryOperator<Item.Properties> extraProperties) {
+            this(id, durabilityFactor, enchantability, equipSound, repairIngredient, null, toughness, knockbackResistance, extraProperties);
         }
 
-        Tier(String id, int durabilityFactor, int enchantability, Holder<SoundEvent> equipSound, Supplier<Ingredient> repairIngredient, float toughness, float knockbackResistance, UnaryOperator<Item.Properties> extraProperties) {
+        Tier(String id, int durabilityFactor, int enchantability, Holder<SoundEvent> equipSound, Supplier<ItemLike> mainIngredient, Supplier<ItemLike> secondaryIngredient, float toughness, float knockbackResistance) {
+            this(id, durabilityFactor, enchantability, equipSound, mainIngredient, secondaryIngredient, toughness, knockbackResistance, UnaryOperator.identity());
+        }
+
+        Tier(String id, int durabilityFactor, int enchantability, Holder<SoundEvent> equipSound, Supplier<ItemLike> mainIngredient, Supplier<ItemLike> secondaryIngredient, float toughness, float knockbackResistance, UnaryOperator<Item.Properties> extraProperties) {
             this.id = id;
             this.durabilityFactor = durabilityFactor;
             this.extraProperties = extraProperties;
             this.enchantability = enchantability;
             this.equipSound = equipSound;
-            this.repairIngredient = repairIngredient;
+            this.mainIngredient = mainIngredient;
             this.toughness = toughness;
             this.knockbackResistance = knockbackResistance;
+            this.secondaryIngredient = secondaryIngredient;
         }
     }
+
     public enum Style {
         KNIGHT("knight"),
         ARCHER("archer"),
