@@ -97,8 +97,9 @@ public class ArmorersDreamClient {
 
         ArmorRenderers.register(
                 new GeoArmorRenderer(model, tunicTexture, List.of(tunicLayer, metalLayer, trimLayer)),
-                armorSet.helmet().get(), armorSet.chestplate().get(),
-                armorSet.leggings().get(), armorSet.boots().get()
+                armorSet.getAllArmorPieces().stream()
+                        .map(Supplier::get)
+                        .toArray(ItemLike[]::new)
         );
     }
 }
