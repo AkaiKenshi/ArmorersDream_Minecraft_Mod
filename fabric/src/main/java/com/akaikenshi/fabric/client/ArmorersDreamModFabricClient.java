@@ -7,5 +7,6 @@ public final class ArmorersDreamModFabricClient implements ClientModInitializer 
     @Override
     public void onInitializeClient() {
         ArmorersDreamClient.init();
+        ArmorersDreamClient.registerArmorSetsModel();
     }
 }

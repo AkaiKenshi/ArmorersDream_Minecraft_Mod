@@ -10,6 +10,10 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorItem.Type;
 import net.minecraft.world.item.ArmorMaterial;
@@ -22,133 +26,138 @@ import java.util.*;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
+import static java.util.Collections.unmodifiableMap;
+
 public class ArmorersDreamArmor {
+
+    //region variable declarations
     private static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS =
             DeferredRegister.create(ArmorersDreamMod.MOD_ID, Registries.ARMOR_MATERIAL);
 
-    private static final Map<MaterialKey, RegistrySupplier<ArmorMaterial>> MUTABLE_MATERIALS = new HashMap<>();
-    public static final Map<MaterialKey, RegistrySupplier<ArmorMaterial>> MATERIALS = Collections.unmodifiableMap(MUTABLE_MATERIALS);
+    //TODO change this code to accept JSON
+    public  static final List<Tier> TIERS =
+            List.of(new Tier("iron", 1.0f, 15,SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.of(Items.IRON_INGOT), 0.0f, 0.0f, 9, () -> Items.IRON_INGOT, Map.of()),
+                    new Tier("golden", 0.7f, 7,SoundEvents.ARMOR_EQUIP_GOLD, () -> Ingredient.of(Items.GOLD_INGOT), 0.0f, 0.0f, 25, () -> Items.GOLD_INGOT, Map.of()),
+                    new Tier("diamond", 1.3f, 33,SoundEvents.ARMOR_EQUIP_DIAMOND, () -> Ingredient.of(Items.DIAMOND), 2.0f, 0.0f, 10, () -> Items.DIAMOND, Map.of()),
+                    new Tier("netherite", 1.4f, 37,SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Ingredient.of(Items.NETHERITE_INGOT), 3.0f, 0.1f, 15, () -> Items.NETHERITE_INGOT, Map.of(), Item.Properties::fireResistant));
 
-    private static final List<ArmorSet> MUTABLE_ARMOR_SETS = new ArrayList<>();
-    public static final List<ArmorSet> ARMOR_SETS = Collections.unmodifiableList(MUTABLE_ARMOR_SETS);
+    //TODO change this code to accept JSON
+    public static final List<Style> STYLES =
+            List.of(
+                    new Style("knight",
+                            Map.of(
+                                    "iron", new Stats(2,6,5,2,0),
+                                    "golden", new Stats(2,5,3,1,0),
+                                    "diamond", new Stats(3,8,5,2,0),
+                                    "netherite", new Stats(3,8,6,3,0)),
+                            new Stats(2,6,5,2,0),
+                            List.of(Type.CHESTPLATE, Type.LEGGINGS)),
+                    new Style("paladin",
+                            Map.of(
+                                    "iron", new Stats(2,6,5,2,0),
+                                    "diamond", new Stats(3,8,6,3,0),
+                                    "netherite", new Stats(3,8,6,3,0)),
+                            new Stats(2,6,5,2,0),
+                            List.of(Type.CHESTPLATE, Type.LEGGINGS)),
+                    new Style("archer",
+                            Map.of(
+                                    "iron", new Stats(2,5,4,1,0),
+                                    "diamond", new Stats(2,6,5,2,0),
+                                    "netherite", new Stats(2,6,5,2,0)),
+                            new Stats(2,5,4,1,0),
+                            List.of(Type.CHESTPLATE, Type.LEGGINGS)),
+                    new Style("mage",
+                            Map.of(
+                                    "iron", new Stats(1,3,2,1,0),
+                                    "diamond", new Stats(1,3,2,1,0),
+                                    "netherite", new Stats(1,3,2,1,0)),
+                            new Stats(1,3,2,1,0),
+                            List.of(Type.CHESTPLATE, Type.LEGGINGS, Type.HELMET)));
+    private static final Map<String,RegistrySupplier<ArmorMaterial>> MUTABLE_MATERIALS = getDefaultMaterials();
+    public static final Map<String,RegistrySupplier<ArmorMaterial>> MATERIALS = Collections.unmodifiableMap(MUTABLE_MATERIALS);
+    private static final Map<String,ArmorSet> MUTABLE_ARMOR_SETS = buildArmorSets();
+    public static final Map<String,ArmorSet> ARMOR_SETS = Collections.unmodifiableMap(MUTABLE_ARMOR_SETS);
+    //endregion
 
-    static {
-        Map<MaterialKey, ArmorStats> stats = createDefaultStats();
-        registerArmorMaterialSet(Style.KNIGHT, stats);
-        registerArmorMaterialSet(Style.ARCHER, stats);
-        registerArmorMaterialSet(Style.PALADIN, stats);
-    }
-
-    public static final TieredArmorSet KNIGHT_ARMOR = registerTieredArmorSet(Style.KNIGHT, List.of(Type.CHESTPLATE, Type.LEGGINGS));
-    public static final TieredArmorSet ARCHER_ARMOR = registerTieredArmorSet(Style.ARCHER, List.of(Type.CHESTPLATE, Type.LEGGINGS));
-    public static final TieredArmorSet PALADIN_ARMOR = registerTieredArmorSet(Style.PALADIN, List.of(Type.CHESTPLATE, Type.LEGGINGS));
-
+    //region methods
     public static void initArmors() {
-        ARMOR_MATERIALS.register();
-    }
+        ARMOR_MATERIALS.register(); }
 
-    private static Map<MaterialKey, ArmorStats> createDefaultStats() {
-        Map<MaterialKey, ArmorStats> stats = new HashMap<>();
-
-        //temp stats
-        stats.put(new MaterialKey(Tier.IRON, Style.KNIGHT), new ArmorStats(2, 5, 6, 2, 5));
-        stats.put(new MaterialKey(Tier.GOLDEN, Style.KNIGHT), new ArmorStats(1, 3, 5, 2, 7));
-        stats.put(new MaterialKey(Tier.DIAMOND, Style.KNIGHT), new ArmorStats(3, 6, 8, 3, 11));
-        stats.put(new MaterialKey(Tier.NETHERITE, Style.KNIGHT), new ArmorStats(3, 6, 8, 3, 11));
-
-        //temp stats
-        stats.put(new MaterialKey(Tier.IRON, Style.ARCHER), new ArmorStats(2, 5, 6, 2, 5));
-        stats.put(new MaterialKey(Tier.GOLDEN, Style.ARCHER), new ArmorStats(1, 3, 5, 2, 7));
-        stats.put(new MaterialKey(Tier.DIAMOND, Style.ARCHER), new ArmorStats(3, 6, 8, 3, 11));
-        stats.put(new MaterialKey(Tier.NETHERITE, Style.ARCHER), new ArmorStats(3, 6, 8, 3, 11));
-
-        //temp stats
-        stats.put(new MaterialKey(Tier.IRON, Style.PALADIN), new ArmorStats(2, 5, 6, 2, 5));
-        stats.put(new MaterialKey(Tier.GOLDEN, Style.PALADIN), new ArmorStats(1, 3, 5, 2, 7));
-        stats.put(new MaterialKey(Tier.DIAMOND, Style.PALADIN), new ArmorStats(3, 6, 8, 3, 11));
-        stats.put(new MaterialKey(Tier.NETHERITE, Style.PALADIN), new ArmorStats(3, 6, 8, 3, 11));
-
-        return stats;
-    }
-
-    private static void registerArmorMaterialSet(Style style, Map<MaterialKey, ArmorStats> statsMap) {
-        for (Tier tier : Tier.values()) {
-            var key = new MaterialKey(tier, style);
-            ArmorStats stats = Objects.requireNonNull(statsMap.get(key), "Missing armor stats for " + key);
-            RegistrySupplier<ArmorMaterial> material = registerArmorMaterial(
-                    tier.id + "_" + style.id,
-                    stats,
-                    tier,
-                    tier.id + "_" + style.id + "_armor"
-            );
-            MUTABLE_MATERIALS.put(key, material);
+    private static Map<String, ArmorSet> buildArmorSets() {
+        Map<String,ArmorSet> armorSets = new LinkedHashMap<>();
+        for(Style style: STYLES){
+            for(Tier tier: TIERS) {
+                var id = tier.id+"_"+style.id;
+                armorSets.put(id,
+                        registerArmorSet(tier, style,
+                                style.dyeablePieces,
+                                MATERIALS.get(id)));
+            }
         }
+        return armorSets;
     }
 
-    private static RegistrySupplier<ArmorMaterial> registerArmorMaterial(String idPath, ArmorStats stats, Tier tier, String texturePath) {
-        return ARMOR_MATERIALS.register(ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, idPath), () -> new ArmorMaterial(
-                Util.make(new EnumMap<>(Type.class), map -> {
-                    map.put(Type.BOOTS, stats.boots);
-                    map.put(Type.LEGGINGS, stats.leggings);
-                    map.put(Type.CHESTPLATE, stats.chestplate);
-                    map.put(Type.HELMET, stats.helmet);
-                    map.put(Type.BODY, stats.body);
-                }),
-                tier.enchantability,
-                tier.equipSound,
-                () -> Ingredient.of(tier.mainIngredient.get()),
-                List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, texturePath))),
-                tier.toughness,
-                tier.knockbackResistance
-        ));
+    private static Map<String, RegistrySupplier<ArmorMaterial>> getDefaultMaterials() {
+        Map<String, RegistrySupplier<ArmorMaterial>> tempMaterials = new LinkedHashMap<>();
+
+        for (Style style : STYLES)
+            for (Tier tier : TIERS) {
+                String id = tier.id + "_" + style.id;
+                if (tempMaterials.containsKey(id)) {
+                    throw new IllegalStateException("Duplicate armor material id: " + id);
+                }
+                Stats tierStats = style.tieredStats.get(tier.id);
+                if (tierStats == null)
+                    tierStats = Stats.getScaledStats(style.fallbackStats, tier.tierScaler);
+                tempMaterials.put(id,
+                        registerArmorMaterial(
+                                id, tierStats, tier.enchantability,
+                                tier.equipSound, tier.repairIngredient,
+                                id + "_armor",
+                                tier.toughness, tier.knockbackResistance));
+            }
+        return tempMaterials;
     }
 
-    private static TieredArmorSet registerTieredArmorSet(Style style, List<Type> dyeableSlots) {
-        Map<Tier, ArmorSet> sets = new EnumMap<>(Tier.class);
-        for (Tier tier : Tier.values()) {
-            RegistrySupplier<ArmorMaterial> material = Objects.requireNonNull(
-                    MATERIALS.get(new MaterialKey(tier, style)),
-                    "Missing armor material for " + tier + " " + style
-            );
-            sets.put(tier, registerArmorSet(tier, style, dyeableSlots, material));
-        }
-        return new TieredArmorSet(style, sets);
-    }
-
-    private static ArmorSet registerArmorSet(Tier tier, Style style, List<Type> dyeableSlots, RegistrySupplier<ArmorMaterial> material) {
-        var armorSet = new ArmorSet(
+    private static ArmorSet registerArmorSet(Tier tier, Style style, List<Type> dyeableSlots, RegistrySupplier<ArmorMaterial> material){
+        return  new ArmorSet(
                 style,
                 tier,
                 dyeableSlots,
-                registerArmor(tier.id + "_" + style.id + "_helmet", material, Type.HELMET, tier),
-                registerArmor(tier.id + "_" + style.id + "_chestplate", material, Type.CHESTPLATE, tier),
-                registerArmor(tier.id + "_" + style.id + "_leggings", material, Type.LEGGINGS, tier),
-                registerArmor(tier.id + "_" + style.id + "_boots", material, Type.BOOTS, tier)
+                registerArmorPiece(tier.id + "_" + style.id + "_helmet", material, Type.HELMET, tier ),
+                registerArmorPiece(tier.id + "_" + style.id + "_chestplate", material, Type.CHESTPLATE, tier ),
+                registerArmorPiece(tier.id + "_" + style.id + "_leggings", material, Type.LEGGINGS, tier ),
+                registerArmorPiece(tier.id + "_" + style.id + "_boots", material, Type.BOOTS, tier )
         );
-        MUTABLE_ARMOR_SETS.add(armorSet);
-        return armorSet;
     }
-
-    private static RegistrySupplier<Item> registerArmor(String name, RegistrySupplier<ArmorMaterial> armorMaterial, Type armorType, Tier tier) {
+    private static RegistrySupplier<Item> registerArmorPiece(String name, RegistrySupplier<ArmorMaterial> material, Type armorType, Tier tier){
         return ArmorersDreamItems.registerItem(name, () -> new ArmorItem(
-                armorMaterial,
+                material,
                 armorType,
-                tier.extraProperties.apply(ArmorersDreamItems.baseProperties().durability(armorType.getDurability(tier.durabilityFactor)))
+                tier.properties.apply(ArmorersDreamItems.baseProperties().durability(armorType.getDurability(tier.durabilityFactor)))
         ));
     }
-
-    public record MaterialKey(Tier tier, Style style) {
+    private static RegistrySupplier<ArmorMaterial> registerArmorMaterial(
+            String idPath, Stats stats,
+            int enchantability, Holder<SoundEvent> equipSound, Supplier<Ingredient> repairIngredient,
+            String texturePath, float toughness, float knockbackResistance
+    ) {
+        return ARMOR_MATERIALS.register(
+                ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, idPath),
+                () -> new ArmorMaterial(
+                        stats.getStatDefence(),
+                        enchantability,
+                        equipSound,
+                        repairIngredient,
+                        List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, texturePath))),
+                        toughness,
+                        knockbackResistance
+                ));
     }
 
-    public record ArmorStats(int helmet, int chestplate, int leggings, int boots, int body) {
-    }
+    //endregion
 
-    public record TieredArmorSet(Style style, Map<Tier, ArmorSet> armorSets) {
-        public ArmorSet getTierSet(Tier tier) {
-            return armorSets.get(tier);
-        }
-    }
-
+    //region records
     public record ArmorSet(
             Style style,
             Tier tier,
@@ -176,56 +185,152 @@ public class ArmorersDreamArmor {
             };
         }
     }
-
-    public enum Tier {
-        IRON("iron", 15, 9, SoundEvents.ARMOR_EQUIP_IRON, () -> Items.IRON_INGOT, ArmorersDreamItems.IRON_ARMOR_PLATING::get, 0.0f, 0.0f),
-        GOLDEN("golden", 7, 25, SoundEvents.ARMOR_EQUIP_GOLD, () -> Items.GOLD_INGOT, ArmorersDreamItems.GOLD_ARMOR_PLATING::get, 0.0f, 0.0f),
-        DIAMOND("diamond", 33, 10, SoundEvents.ARMOR_EQUIP_DIAMOND, () -> Items.DIAMOND, ArmorersDreamItems.CUT_DIAMOND::get, 2.0f, 0.0f),
-        NETHERITE("netherite", 37, 15, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Items.NETHERITE_INGOT, 3.0f, 0.1f, Item.Properties::fireResistant);
-
-        public final String id;
-        public final int durabilityFactor;
-        public final UnaryOperator<Item.Properties> extraProperties;
-        public final int enchantability;
-        public final Holder<SoundEvent> equipSound;
-        public final Supplier<ItemLike> mainIngredient;
-        public final Supplier<ItemLike> secondaryIngredient;
-        public final float toughness;
-        public final float knockbackResistance;
-
-        Tier(String id, int durabilityFactor, int enchantability, Holder<SoundEvent> equipSound, Supplier<ItemLike> repairIngredient, float toughness, float knockbackResistance, UnaryOperator<Item.Properties> extraProperties) {
-            this(id, durabilityFactor, enchantability, equipSound, repairIngredient, null, toughness, knockbackResistance, extraProperties);
-        }
-
-        Tier(String id, int durabilityFactor, int enchantability, Holder<SoundEvent> equipSound, Supplier<ItemLike> mainIngredient, Supplier<ItemLike> secondaryIngredient, float toughness, float knockbackResistance) {
-            this(id, durabilityFactor, enchantability, equipSound, mainIngredient, secondaryIngredient, toughness, knockbackResistance, UnaryOperator.identity());
-        }
-
-        Tier(String id, int durabilityFactor, int enchantability, Holder<SoundEvent> equipSound, Supplier<ItemLike> mainIngredient, Supplier<ItemLike> secondaryIngredient, float toughness, float knockbackResistance, UnaryOperator<Item.Properties> extraProperties) {
-            this.id = id;
-            this.durabilityFactor = durabilityFactor;
-            this.extraProperties = extraProperties;
-            this.enchantability = enchantability;
-            this.equipSound = equipSound;
-            this.mainIngredient = mainIngredient;
-            this.toughness = toughness;
-            this.knockbackResistance = knockbackResistance;
-            this.secondaryIngredient = secondaryIngredient;
+    public record Tier(
+            String id,
+            float tierScaler,
+            int durabilityFactor,
+            Holder<SoundEvent> equipSound,
+            Supplier<Ingredient> repairIngredient,
+            float toughness,
+            float knockbackResistance,
+            int enchantability,
+            Supplier<Item> paletteItem,
+            Map<Integer, SetBonus> fullSetBonus,
+            UnaryOperator<Item.Properties> properties
+    ) {
+        public Tier(String id, float tierScaler, int durabilityFactor,Holder<SoundEvent> equipSound,
+                    Supplier<Ingredient> repairIngredient, float toughness, float knockbackResistance,
+                    int enchantability, Supplier<Item> paletteItem, Map<Integer,SetBonus> setBonus) {
+            this(id, tierScaler, durabilityFactor, equipSound, repairIngredient,
+                    toughness, knockbackResistance, enchantability, paletteItem,setBonus ,UnaryOperator.identity());
         }
     }
 
-    public enum Style {
-        KNIGHT("knight"),
-        ARCHER("archer"),
-        PALADIN("paladin"),
-        MAGE("mage"),
-        PRIEST("priest"),
-        ASSASSIN("assassin");
+    public record Style(
+            String id,
+            Map<String, Stats> tieredStats,
+            Stats fallbackStats,
+            List<Type> dyeablePieces
+    ) {}
 
-        public final String id;
-
-        Style(String id) {
-            this.id = id;
+    public record Effect(
+            Holder<MobEffect> effect,
+            int duration,
+            int amplifier,
+            boolean ambient,
+            boolean visible,
+            boolean showIcon
+    ) {
+        public Effect {
+            Objects.requireNonNull(effect, "effect");
+            if (duration < -1) {
+                throw new IllegalArgumentException("duration must be >= -1, got " + duration);
+            }
+            if (amplifier < 0) {
+                throw new IllegalArgumentException("amplifier must be >= 0, got " + amplifier);
+            }
+        }
+        public Effect(Holder<MobEffect> effect, int duration, int amplifier) {
+            this(effect, duration, amplifier, false, false, true);
+        }
+        public static Effect getEffectFromInstance(MobEffectInstance instance){
+            return new Effect(
+                    instance.getEffect(),
+                    instance.getDuration(),
+                    instance.getAmplifier(),
+                    instance.isAmbient(),
+                    instance.isVisible(),
+                    instance.showIcon());
+        }
+        public MobEffectInstance getInstance() {
+            return new MobEffectInstance(effect, duration, amplifier, ambient, visible, showIcon);
         }
     }
+    public record ExtraStat(
+            Holder<Attribute> attribute,
+            double value,
+            AttributeModifier.Operation operation
+    ) {
+        public ExtraStat {
+            Objects.requireNonNull(attribute, "attribute");
+            Objects.requireNonNull(operation, "operation");
+        }
+    }
+    public record PieceStat(
+            int defence,
+            List<ExtraStat> extraStats,
+            List<Effect> effects
+    ) {
+        public PieceStat(int defence) {
+            this(defence, null,null);
+        }
+        public PieceStat {
+            extraStats = extraStats == null ? List.of() : List.copyOf(extraStats);
+            effects = effects == null ? List.of() : List.copyOf(effects);
+        }
+    }
+    public record Stats(
+            PieceStat helmet,
+            PieceStat chestplate,
+            PieceStat leggings,
+            PieceStat boots,
+            PieceStat body
+    ) {
+        public Stats(int helmet, int chestplate, int leggings, int boots, int body) {
+            this(
+                    new PieceStat(helmet),
+                    new PieceStat(chestplate),
+                    new PieceStat(leggings),
+                    new PieceStat(boots),
+                    new PieceStat(body));
+        }
+        public Stats {
+            Objects.requireNonNull(helmet, "helmet");
+            Objects.requireNonNull(chestplate, "chestplate");
+            Objects.requireNonNull(leggings, "leggings");
+            Objects.requireNonNull(boots, "boots");
+            Objects.requireNonNull(body, "body");
+        }
+        public Map<Type, Integer> getStatDefence() {
+            EnumMap<Type, Integer> map =  Util.make(new EnumMap<>(Type.class), m -> {
+                m.put(Type.HELMET,helmet.defence);
+                m.put(Type.CHESTPLATE,chestplate.defence);
+                m.put(Type.LEGGINGS, leggings.defence);
+                m.put(Type.BOOTS, boots.defence);
+                m.put(Type.BODY, body.defence);
+            });
+            return unmodifiableMap(map);
+        }
+        public Map<Type, PieceStat> getAllPieceStats() {
+            EnumMap<Type, PieceStat> map = Util.make(new EnumMap<>(Type.class), m -> {
+                m.put(Type.HELMET, helmet);
+                m.put(Type.CHESTPLATE, chestplate);
+                m.put(Type.LEGGINGS, leggings);
+                m.put(Type.BOOTS, boots);
+                m.put(Type.BODY, body);
+            });
+            return unmodifiableMap(map);
+        }
+        public static Stats getScaledStats(Stats stats, float tierScalar){
+            return new Stats(
+                    new PieceStat((int) Math.floor(stats.helmet.defence * tierScalar), stats.helmet.extraStats, stats.helmet.effects),
+                    new PieceStat((int) Math.floor(stats.chestplate.defence * tierScalar), stats.chestplate.extraStats, stats.chestplate.effects),
+                    new PieceStat((int) Math.floor(stats.leggings.defence * tierScalar), stats.leggings.extraStats, stats.leggings.effects),
+                    new PieceStat((int) Math.floor(stats.boots.defence * tierScalar), stats.boots.extraStats, stats.boots.effects),
+                    new PieceStat((int) Math.floor(stats.body.defence * tierScalar), stats.body.extraStats, stats.body.effects)
+            );
+        }
+    }
+
+    public record SetBonus(
+            List<ExtraStat> setStats,
+            List<Effect> setEffects
+    ){
+        public SetBonus {
+            setStats = setStats == null ? List.of() : List.copyOf(setStats);
+            setEffects = setEffects == null ? List.of() : List.copyOf(setEffects);
+        }
+    }
+    //endregion
+
 }

@@ -20,9 +20,6 @@
     ],
     "client": [
       "com.akaikenshi.fabric.client.ArmorersDreamModFabricClient"
-    ],
-    "fabric-datagen": [
-      "com.akaikenshi.fabric.ArmorersDreamDataGenerator"
     ]
   },
   "mixins": [

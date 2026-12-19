@@ -37,6 +37,10 @@ dependencies {
     // Architectury API.
     modImplementation "dev.architectury:architectury-neoforge:$rootProject.architectury_api_version"
 
+    // Moonlight Lib
+    modImplementation("net.mehvahdjukaar:moonlight-neoforge:$moonlight_version")
+    modRuntimeOnly("net.mehvahdjukaar:codecui-neoforge:$codecui_version")
+
     // Armor Model API
     modImplementation("maven.modrinth:armor-model-api:${project.armor_model_api_version}-neoforge")
 
