@@ -4,6 +4,7 @@
       "type": "paletted_permutations",
       "textures": [
         "armorers_dream:trims/models/archer_armor_coast_trim",
+        "armorers_dream:trims/models/knight_armor_coast_trim",
         "armorers_dream:trims/models/mage_armor_coast_trim",
         "armorers_dream:trims/models/paladin_armor_coast_trim"
       ],
@@ -28,6 +29,10 @@
     {
       "type": "minecraft:single",
       "resource": "armorers_dream:trims/models/archer_armor_coast_trim"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "armorers_dream:trims/models/knight_armor_coast_trim"
     },
     {
       "type": "minecraft:single",

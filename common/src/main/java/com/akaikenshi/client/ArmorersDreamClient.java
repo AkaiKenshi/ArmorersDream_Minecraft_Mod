@@ -40,10 +40,8 @@ public class ArmorersDreamClient {
                     ArmorersDreamMod.MOD_ID, "textures/armor/" + styleId + "_armor_untinted.png");
             ResourceLocation setMetalTexture = ResourceLocation.fromNamespaceAndPath(
                     ArmorersDreamMod.MOD_ID, "textures/armor/" + styleId + "_armor_" + tierId + ".png");
-            ResourceLocation setTrimTexture = styleId.equals("knight")
-                    ? null
-                    : ResourceLocation.fromNamespaceAndPath(
-                            ArmorersDreamMod.MOD_ID, "trims/models/" + styleId + "_armor_coast_trim");
+            ResourceLocation setTrimTexture = ResourceLocation.fromNamespaceAndPath(
+                    ArmorersDreamMod.MOD_ID, "trims/models/" + styleId + "_armor_coast_trim");
             Item[] dyeableItems = set.getAllDyeableArmorPieces().stream()
                     .map(Supplier::get)
                     .toArray(Item[]::new);
@@ -81,15 +79,15 @@ public class ArmorersDreamClient {
             ResourceLocation trimTexture,
             Item ... items
     ) {
-        var renderer = GeoArmorRenderer.of(model, texture)
-                .layer(ctx -> {
-                    var vc = ItemRenderer.getArmorFoilBuffer(ctx.vertexConsumers(), RenderType.armorCutoutNoCull(untintedTexture), ctx.stack().hasFoil());
-                    ctx.model().renderToBuffer(ctx.matrices(), vc, ctx.light(), OverlayTexture.NO_OVERLAY, -1);
-                });
+        ArmorRenderLayer untintedLayer = ctx -> {
+            var vc = ItemRenderer.getArmorFoilBuffer(ctx.vertexConsumers(), RenderType.armorCutoutNoCull(untintedTexture), ctx.stack().hasFoil());
+            ctx.model().renderToBuffer(ctx.matrices(), vc, ctx.light(), OverlayTexture.NO_OVERLAY, -1);
+        };
+        List<ArmorRenderLayer> layers = new ArrayList<>(List.of(untintedLayer));
         if (trimTexture != null) {
-            renderer = renderer.trim(trimTexture, false);
+            layers.add(new TrimLayer(trimTexture, false));
         }
-        ArmorRenderers.register(renderer, items);
+        ArmorRenderers.register(new GeoArmorRenderer(model, texture, layers), items);
     }
 
     private static void registerDyeableArmorModel(
