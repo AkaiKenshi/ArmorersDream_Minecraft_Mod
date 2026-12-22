@@ -10,17 +10,14 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.ArmorItem.Type;
-import net.minecraft.world.item.ArmorMaterial;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.ItemLike;
 
 import java.util.*;
 import java.util.function.Supplier;
@@ -35,59 +32,76 @@ public class ArmorersDreamArmor {
             DeferredRegister.create(ArmorersDreamMod.MOD_ID, Registries.ARMOR_MATERIAL);
 
     //TODO change this code to accept JSON
-    public  static final List<Tier> TIERS =
-            List.of(new Tier("iron", 1.0f, 15,SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.of(Items.IRON_INGOT), 0.0f, 0.0f, 9, () -> Items.IRON_INGOT, Map.of()),
-                    new Tier("golden", 0.7f, 7,SoundEvents.ARMOR_EQUIP_GOLD, () -> Ingredient.of(Items.GOLD_INGOT), 0.0f, 0.0f, 25, () -> Items.GOLD_INGOT, Map.of()),
-                    new Tier("diamond", 1.3f, 33,SoundEvents.ARMOR_EQUIP_DIAMOND, () -> Ingredient.of(Items.DIAMOND), 2.0f, 0.0f, 10, () -> Items.DIAMOND, Map.of()),
-                    new Tier("netherite", 1.4f, 37,SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Ingredient.of(Items.NETHERITE_INGOT), 3.0f, 0.1f, 15, () -> Items.NETHERITE_INGOT, Map.of(), Item.Properties::fireResistant));
+    public final static List<Tier> TIERS = getDefaultTiers();
 
     //TODO change this code to accept JSON
     public static final List<Style> STYLES =
             List.of(
                     new Style("knight",
                             Map.of(
-                                    "iron", new Stats(2,6,5,2,0),
-                                    "golden", new Stats(2,5,3,1,0),
-                                    "diamond", new Stats(3,8,5,2,0),
-                                    "netherite", new Stats(3,8,6,3,0)),
-                            new Stats(2,6,5,2,0),
-                            List.of(Type.CHESTPLATE, Type.LEGGINGS)),
+                                    "iron", new Stats(2, 6, 5, 2, 0),
+                                    "golden", new Stats(2, 5, 3, 1, 0),
+                                    "diamond", new Stats(3, 8, 5, 2, 0),
+                                    "netherite", new Stats(3, 8, 6, 3, 0)),
+                            new Stats(2, 6, 5, 2, 0),
+                            List.of(Type.CHESTPLATE, Type.LEGGINGS),
+                            new CraftingPattern(List.of("PIP", "I I"), List.of("P P", "III", "WWW"), List.of("PIP", "I I", "W W"), List.of("P P", "I I"),
+                                    Map.of('I', new TemplateIngredient(0),'P',new TemplateIngredient(1),'W',new FinalIngredient(()-> Ingredient.of(ItemTags.WOOL))))),
                     new Style("paladin",
                             Map.of(
-                                    "iron", new Stats(2,6,5,2,0),
-                                    "diamond", new Stats(3,8,6,3,0),
-                                    "netherite", new Stats(3,8,6,3,0)),
-                            new Stats(2,6,5,2,0),
-                            List.of(Type.CHESTPLATE, Type.LEGGINGS)),
+                                    "iron", new Stats(2, 6, 5, 2, 0),
+                                    "golden", new Stats(2, 5, 3, 1, 0),
+                                    "diamond", new Stats(3, 8, 6, 3, 0),
+                                    "netherite", new Stats(3, 8, 6, 3, 0)),
+                            new Stats(2, 6, 5, 2, 0),
+                            List.of(Type.CHESTPLATE, Type.LEGGINGS),
+                            new CraftingPattern(List.of("PIP", "P P"), List.of("P P", "PIP", "WWW"), List.of("PIP", "P P", "W W"), List.of("P P", "P P"),
+                                    Map.of('I', new TemplateIngredient(0),'P',new TemplateIngredient(1),'W',new FinalIngredient(()-> Ingredient.of(ItemTags.WOOL))))),
                     new Style("archer",
                             Map.of(
-                                    "iron", new Stats(2,5,4,1,0),
-                                    "diamond", new Stats(2,6,5,2,0),
-                                    "netherite", new Stats(2,6,5,2,0)),
-                            new Stats(2,5,4,1,0),
-                            List.of(Type.CHESTPLATE, Type.LEGGINGS)),
+                                    "iron", new Stats(2, 5, 4, 1, 0),
+                                    "golden", new Stats(1, 4, 3, 1, 0),
+                                    "diamond", new Stats(2, 6, 5, 2, 0),
+                                    "netherite", new Stats(2, 6, 5, 2, 0)),
+                            new Stats(2, 5, 4, 1, 0),
+                            List.of(Type.CHESTPLATE, Type.LEGGINGS),
+                            new CraftingPattern(List.of("IPI", "I I"), List.of("P P", "IPI", "WWW"), List.of("IPI", "I I", "W W"), List.of("I I", "P P"),
+                                    Map.of('I', new TemplateIngredient(0),'P',new TemplateIngredient(1),'W',new FinalIngredient(()-> Ingredient.of(ItemTags.WOOL))))),
                     new Style("mage",
                             Map.of(
-                                    "iron", new Stats(1,3,2,1,0),
-                                    "diamond", new Stats(1,3,2,1,0),
-                                    "netherite", new Stats(1,3,2,1,0)),
-                            new Stats(1,3,2,1,0),
-                            List.of(Type.CHESTPLATE, Type.LEGGINGS, Type.HELMET)));
-    private static final Map<String,RegistrySupplier<ArmorMaterial>> MUTABLE_MATERIALS = getDefaultMaterials();
-    public static final Map<String,RegistrySupplier<ArmorMaterial>> MATERIALS = Collections.unmodifiableMap(MUTABLE_MATERIALS);
-    private static final Map<String,ArmorSet> MUTABLE_ARMOR_SETS = buildArmorSets();
-    public static final Map<String,ArmorSet> ARMOR_SETS = Collections.unmodifiableMap(MUTABLE_ARMOR_SETS);
+                                    "iron", new Stats(1, 3, 2, 1, 0),
+                                    "golden", new Stats(1, 2, 1, 1, 0),
+                                    "diamond", new Stats(1, 3, 2, 1, 0),
+                                    "netherite", new Stats(1, 3, 2, 1, 0)),
+                            new Stats(1, 3, 2, 1, 0),
+                            List.of(Type.CHESTPLATE, Type.LEGGINGS, Type.HELMET),
+                            new CraftingPattern(List.of("WPW", "I I"), List.of("P P", "IWI", "WWW"), List.of("WPW", "I I", "W W"), List.of("W W", "I I"),
+                                    Map.of('I', new TemplateIngredient(0),'P',new TemplateIngredient(1),'W',new FinalIngredient(()-> Ingredient.of(ItemTags.WOOL)))))
+            );
+
+    public static final Map<String, List<CustomTieredIngredient>> CUSTOM_INGREDIENTS = Map.of(
+            "metal", List.of(
+                    new CustomTieredIngredient("plate", "%s_armor_plating")),
+            "gem", List.of(
+                    new CustomTieredIngredient("cut_gem", "cut_%s"))
+    );
+
+    public static final Map<Tier, List<Supplier<Ingredient>>> ARMOR_INGREDIENTS = registerArmorIngredients();
+    public static final Map<String, RegistrySupplier<ArmorMaterial>> MATERIALS = Collections.unmodifiableMap(getDefaultMaterials());
+    public static final Map<String, ArmorSet> ARMOR_SETS = Collections.unmodifiableMap(buildArmorSets());
+
     //endregion
 
     //region methods
     public static void initArmors() {
-        ARMOR_MATERIALS.register(); }
+        ARMOR_MATERIALS.register();
+    }
 
     private static Map<String, ArmorSet> buildArmorSets() {
-        Map<String,ArmorSet> armorSets = new LinkedHashMap<>();
-        for(Style style: STYLES){
-            for(Tier tier: TIERS) {
-                var id = tier.id+"_"+style.id;
+        Map<String, ArmorSet> armorSets = new LinkedHashMap<>();
+        for (Style style : STYLES) {
+            for (Tier tier : TIERS) {
+                var id = tier.id + "_" + style.id;
                 armorSets.put(id,
                         registerArmorSet(tier, style,
                                 style.dyeablePieces,
@@ -119,27 +133,29 @@ public class ArmorersDreamArmor {
         return tempMaterials;
     }
 
-    private static ArmorSet registerArmorSet(Tier tier, Style style, List<Type> dyeableSlots, RegistrySupplier<ArmorMaterial> material){
-        return  new ArmorSet(
+    private static ArmorSet registerArmorSet(Tier tier, Style style, List<Type> dyeableSlots, RegistrySupplier<ArmorMaterial> material) {
+        return new ArmorSet(
                 style,
                 tier,
                 dyeableSlots,
-                registerArmorPiece(tier.id + "_" + style.id + "_helmet", material, Type.HELMET, tier ),
-                registerArmorPiece(tier.id + "_" + style.id + "_chestplate", material, Type.CHESTPLATE, tier ),
-                registerArmorPiece(tier.id + "_" + style.id + "_leggings", material, Type.LEGGINGS, tier ),
-                registerArmorPiece(tier.id + "_" + style.id + "_boots", material, Type.BOOTS, tier )
+                registerArmorPiece(tier.id + "_" + style.id + "_helmet", material, Type.HELMET, tier),
+                registerArmorPiece(tier.id + "_" + style.id + "_chestplate", material, Type.CHESTPLATE, tier),
+                registerArmorPiece(tier.id + "_" + style.id + "_leggings", material, Type.LEGGINGS, tier),
+                registerArmorPiece(tier.id + "_" + style.id + "_boots", material, Type.BOOTS, tier)
         );
     }
-    private static RegistrySupplier<Item> registerArmorPiece(String name, RegistrySupplier<ArmorMaterial> material, Type armorType, Tier tier){
+
+    private static RegistrySupplier<Item> registerArmorPiece(String name, RegistrySupplier<ArmorMaterial> material, Type armorType, Tier tier) {
         return ArmorersDreamItems.registerItem(name, () -> new ArmorItem(
                 material,
                 armorType,
                 tier.properties.apply(ArmorersDreamItems.baseProperties().durability(armorType.getDurability(tier.durabilityFactor)))
         ));
     }
+
     private static RegistrySupplier<ArmorMaterial> registerArmorMaterial(
             String idPath, Stats stats,
-            int enchantability, Holder<SoundEvent> equipSound, Supplier<Ingredient> repairIngredient,
+            int enchantability, Holder<SoundEvent> equipSound, Supplier<net.minecraft.world.item.crafting.Ingredient> repairIngredient,
             String texturePath, float toughness, float knockbackResistance
     ) {
         return ARMOR_MATERIALS.register(
@@ -155,6 +171,39 @@ public class ArmorersDreamArmor {
                 ));
     }
 
+
+    //TODO change temporary code when I make it in to JSON
+    private static List<Tier> getDefaultTiers() {
+        Tier iron = new Tier("iron", 1.0f, 15, SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.of(Items.IRON_INGOT),  "metal",0.0f, 0.0f, 9, () -> Items.IRON_INGOT, new CraftingRecipe(), Map.of());
+        Tier golden = new Tier("golden", 0.7f, 7, SoundEvents.ARMOR_EQUIP_GOLD, () -> Ingredient.of(Items.GOLD_INGOT), "metal",  0.0f, 0.0f, 25, () -> Items.GOLD_INGOT,new CraftingRecipe(), Map.of());
+        Tier diamond = new Tier("diamond", 1.3f, 33, SoundEvents.ARMOR_EQUIP_DIAMOND, () -> Ingredient.of(Items.DIAMOND), "gem" ,2.0f, 0.0f, 10, () -> Items.DIAMOND, new CraftingRecipe(), Map.of());
+        Tier netherite = new Tier("netherite", 1.4f, 37, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Ingredient.of(Items.NETHERITE_INGOT), "metal", 3.0f, 0.1f, 15, () -> Items.NETHERITE_INGOT,
+                new SmithingRecipe(diamond, () -> Ingredient.of(Items.NETHERITE_INGOT), () -> Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE)), Map.of(), Item.Properties::fireResistant);
+
+        return List.of(iron, golden, diamond, netherite);
+    }
+
+    private static Map<Tier, List<Supplier<Ingredient>>> registerArmorIngredients() {
+        Map<Tier, List<Supplier<Ingredient>>> armorMaterials = new HashMap<>();
+
+        for (Tier tier : TIERS) {
+            if (tier.armorRecipe().getRecipeType() == RecipeType.SMITH) continue;
+            var customIngredients = CUSTOM_INGREDIENTS.get(tier.ingredientType);
+            if (customIngredients == null) {
+                throw new IllegalStateException("Missing ingredient type: " + tier.ingredientType);
+            }
+            List<Supplier<Ingredient>> tieredIngredients = new ArrayList<>();
+            tieredIngredients.add(tier.repairIngredient);
+            for (var customIngredient : customIngredients){
+                String ingId = customIngredient.tierIngredientId.formatted(tier.id);
+                RegistrySupplier<Item> item = ArmorersDreamItems.registerItem(ingId, () -> new Item(ArmorersDreamItems.baseProperties()));
+                tieredIngredients.add(() -> Ingredient.of(item.get()));
+            }
+            armorMaterials.put(tier, List.copyOf(tieredIngredients));
+        }
+
+        return Map.copyOf(armorMaterials);
+    }
     //endregion
 
     //region records
@@ -185,24 +234,24 @@ public class ArmorersDreamArmor {
             };
         }
     }
+
     public record Tier(
             String id,
             float tierScaler,
             int durabilityFactor,
             Holder<SoundEvent> equipSound,
             Supplier<Ingredient> repairIngredient,
+            String ingredientType,
             float toughness,
             float knockbackResistance,
             int enchantability,
             Supplier<Item> paletteItem,
+            ArmorRecipe armorRecipe,
             Map<Integer, SetBonus> fullSetBonus,
             UnaryOperator<Item.Properties> properties
     ) {
-        public Tier(String id, float tierScaler, int durabilityFactor,Holder<SoundEvent> equipSound,
-                    Supplier<Ingredient> repairIngredient, float toughness, float knockbackResistance,
-                    int enchantability, Supplier<Item> paletteItem, Map<Integer,SetBonus> setBonus) {
-            this(id, tierScaler, durabilityFactor, equipSound, repairIngredient,
-                    toughness, knockbackResistance, enchantability, paletteItem,setBonus ,UnaryOperator.identity());
+        public Tier(String id, float tierScaler, int durabilityFactor, Holder<SoundEvent> equipSound, Supplier<Ingredient> repairIngredient, String ingredientType, float toughness, float knockbackResistance, int enchantability, Supplier<Item> paletteItem, ArmorRecipe armorRecipe, Map<Integer, SetBonus> setBonus) {
+            this(id, tierScaler, durabilityFactor, equipSound, repairIngredient, ingredientType, toughness, knockbackResistance, enchantability, paletteItem, armorRecipe, setBonus, UnaryOperator.identity());
         }
     }
 
@@ -210,8 +259,9 @@ public class ArmorersDreamArmor {
             String id,
             Map<String, Stats> tieredStats,
             Stats fallbackStats,
-            List<Type> dyeablePieces
-    ) {}
+            List<Type> dyeablePieces,
+            CraftingPattern pattern
+    ) { }
 
     public record Effect(
             Holder<MobEffect> effect,
@@ -230,10 +280,12 @@ public class ArmorersDreamArmor {
                 throw new IllegalArgumentException("amplifier must be >= 0, got " + amplifier);
             }
         }
+
         public Effect(Holder<MobEffect> effect, int duration, int amplifier) {
             this(effect, duration, amplifier, false, false, true);
         }
-        public static Effect getEffectFromInstance(MobEffectInstance instance){
+
+        public static Effect getEffectFromInstance(MobEffectInstance instance) {
             return new Effect(
                     instance.getEffect(),
                     instance.getDuration(),
@@ -242,10 +294,12 @@ public class ArmorersDreamArmor {
                     instance.isVisible(),
                     instance.showIcon());
         }
+
         public MobEffectInstance getInstance() {
             return new MobEffectInstance(effect, duration, amplifier, ambient, visible, showIcon);
         }
     }
+
     public record ExtraStat(
             Holder<Attribute> attribute,
             double value,
@@ -256,19 +310,22 @@ public class ArmorersDreamArmor {
             Objects.requireNonNull(operation, "operation");
         }
     }
+
     public record PieceStat(
             int defence,
             List<ExtraStat> extraStats,
             List<Effect> effects
     ) {
         public PieceStat(int defence) {
-            this(defence, null,null);
+            this(defence, null, null);
         }
+
         public PieceStat {
             extraStats = extraStats == null ? List.of() : List.copyOf(extraStats);
             effects = effects == null ? List.of() : List.copyOf(effects);
         }
     }
+
     public record Stats(
             PieceStat helmet,
             PieceStat chestplate,
@@ -284,6 +341,7 @@ public class ArmorersDreamArmor {
                     new PieceStat(boots),
                     new PieceStat(body));
         }
+
         public Stats {
             Objects.requireNonNull(helmet, "helmet");
             Objects.requireNonNull(chestplate, "chestplate");
@@ -291,16 +349,18 @@ public class ArmorersDreamArmor {
             Objects.requireNonNull(boots, "boots");
             Objects.requireNonNull(body, "body");
         }
+
         public Map<Type, Integer> getStatDefence() {
-            EnumMap<Type, Integer> map =  Util.make(new EnumMap<>(Type.class), m -> {
-                m.put(Type.HELMET,helmet.defence);
-                m.put(Type.CHESTPLATE,chestplate.defence);
+            EnumMap<Type, Integer> map = Util.make(new EnumMap<>(Type.class), m -> {
+                m.put(Type.HELMET, helmet.defence);
+                m.put(Type.CHESTPLATE, chestplate.defence);
                 m.put(Type.LEGGINGS, leggings.defence);
                 m.put(Type.BOOTS, boots.defence);
                 m.put(Type.BODY, body.defence);
             });
             return unmodifiableMap(map);
         }
+
         public Map<Type, PieceStat> getAllPieceStats() {
             EnumMap<Type, PieceStat> map = Util.make(new EnumMap<>(Type.class), m -> {
                 m.put(Type.HELMET, helmet);
@@ -311,7 +371,8 @@ public class ArmorersDreamArmor {
             });
             return unmodifiableMap(map);
         }
-        public static Stats getScaledStats(Stats stats, float tierScalar){
+
+        public static Stats getScaledStats(Stats stats, double tierScalar) {
             return new Stats(
                     new PieceStat((int) Math.floor(stats.helmet.defence * tierScalar), stats.helmet.extraStats, stats.helmet.effects),
                     new PieceStat((int) Math.floor(stats.chestplate.defence * tierScalar), stats.chestplate.extraStats, stats.chestplate.effects),
@@ -325,12 +386,69 @@ public class ArmorersDreamArmor {
     public record SetBonus(
             List<ExtraStat> setStats,
             List<Effect> setEffects
-    ){
+    ) {
         public SetBonus {
             setStats = setStats == null ? List.of() : List.copyOf(setStats);
             setEffects = setEffects == null ? List.of() : List.copyOf(setEffects);
         }
     }
+
+    public record CraftingPattern(
+            List<String> helmetRecipe, List<String> chestplateRecipe,
+            List<String> leggingsRecipe, List<String> bootsRecipe,
+            Map<Character, CraftingIngredient> ingredients
+    ) {
+        public Map<Character,Supplier<Ingredient>> getTieredIngredients(Tier tier) {
+            Map<Character, Supplier<Ingredient>> ingredientMap = new HashMap<>();
+            for (Character c : ingredients.keySet()) {
+                var ingredient = ingredients.get(c);
+                switch (ingredient.getIngredientRole()) {
+                    case TEMPLATE -> {
+                        var tieredIngredients = ARMOR_INGREDIENTS.get(tier);
+                        ingredientMap.put(c,tieredIngredients.get(((TemplateIngredient) ingredient).tierIngredient));
+                    }
+                    case INGREDIENT -> {
+                        ingredientMap.put(c, ((FinalIngredient)ingredient).ingredient);
+                    }
+                }
+            }
+            return Map.copyOf(ingredientMap);
+        }
+    }
+
+    public sealed interface ArmorRecipe permits CraftingRecipe, SmithingRecipe {
+        public RecipeType getRecipeType();
+    }
+
+    public record CraftingRecipe () implements ArmorRecipe {
+        @Override
+        public RecipeType getRecipeType() { return RecipeType.CRAFT; }
+    }
+
+    public record SmithingRecipe(Tier baseTier, Supplier<net.minecraft.world.item.crafting.Ingredient> additionalIngredient, Supplier<net.minecraft.world.item.crafting.Ingredient> Template)
+            implements ArmorRecipe {
+        @Override
+        public RecipeType getRecipeType() { return RecipeType.SMITH; }
+    }
+
+    public record CustomTieredIngredient( String tierIngredient, String tierIngredientId) {}
+
+    public interface CraftingIngredient {
+        IngredientRole getIngredientRole();
+    }
+
+    public record FinalIngredient(Supplier<Ingredient> ingredient) implements CraftingIngredient{
+        @Override
+        public IngredientRole getIngredientRole() { return IngredientRole.INGREDIENT; }
+    }
+
+    public record TemplateIngredient(int tierIngredient) implements CraftingIngredient{
+        @Override
+        public IngredientRole getIngredientRole() { return IngredientRole.TEMPLATE;}
+    }
+
+    public enum RecipeType {CRAFT, SMITH}
+    public enum IngredientRole {TEMPLATE, INGREDIENT}
     //endregion
 
 }
