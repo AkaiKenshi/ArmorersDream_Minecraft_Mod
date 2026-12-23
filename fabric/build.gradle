@@ -6,14 +6,6 @@ architectury {
     platformSetupLoomIde()
     fabric()
 }
-fabricApi {
-    configureDataGeneration {
-        client = true
-        outputDirectory = project(":common").file("src/main/generated")
-        addToResources = false
-    }
-}
-
 configurations {
     common {
         canBeResolved = true
@@ -40,11 +32,16 @@ dependencies {
     // Architectury API.
     modImplementation "dev.architectury:architectury-fabric:$rootProject.architectury_api_version"
 
+    // MoonlightLib
+    modImplementation("net.mehvahdjukaar:moonlight-fabric:$moonlight_version")
+    modRuntimeOnly("net.mehvahdjukaar:codecui-fabric:$codecui_version")
+
     // Armor Model API
     modImplementation("maven.modrinth:armor-model-api:${project.armor_model_api_version}-fabric")
 
     common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
     shadowBundle project(path: ':common', configuration: 'transformProductionFabric')
+
 }
 
 processResources {
