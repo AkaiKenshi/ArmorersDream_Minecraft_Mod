@@ -102,10 +102,12 @@ public class ArmorersDreamArmor {
         for (Style style : STYLES) {
             for (Tier tier : TIERS) {
                 var id = tier.id + "_" + style.id;
+                var stats = style.tieredStats.get(tier.id());
                 armorSets.put(id,
                         registerArmorSet(tier, style,
                                 style.dyeablePieces,
-                                MATERIALS.get(id)));
+                                MATERIALS.get(id),
+                                stats));
             }
         }
         return armorSets;
@@ -133,23 +135,25 @@ public class ArmorersDreamArmor {
         return tempMaterials;
     }
 
-    private static ArmorSet registerArmorSet(Tier tier, Style style, List<Type> dyeableSlots, RegistrySupplier<ArmorMaterial> material) {
+    private static ArmorSet registerArmorSet(Tier tier, Style style, List<Type> dyeableSlots, RegistrySupplier<ArmorMaterial> material,Stats stats) {
         return new ArmorSet(
                 style,
                 tier,
                 dyeableSlots,
-                registerArmorPiece(tier.id + "_" + style.id + "_helmet", material, Type.HELMET, tier),
-                registerArmorPiece(tier.id + "_" + style.id + "_chestplate", material, Type.CHESTPLATE, tier),
-                registerArmorPiece(tier.id + "_" + style.id + "_leggings", material, Type.LEGGINGS, tier),
-                registerArmorPiece(tier.id + "_" + style.id + "_boots", material, Type.BOOTS, tier)
+                registerArmorPiece(tier.id + "_" + style.id + "_helmet", material, Type.HELMET, tier, stats.helmet),
+                registerArmorPiece(tier.id + "_" + style.id + "_chestplate", material, Type.CHESTPLATE, tier, stats.chestplate),
+                registerArmorPiece(tier.id + "_" + style.id + "_leggings", material, Type.LEGGINGS, tier, stats.leggings),
+                registerArmorPiece(tier.id + "_" + style.id + "_boots", material, Type.BOOTS, tier, stats.boots)
         );
     }
 
-    private static RegistrySupplier<Item> registerArmorPiece(String name, RegistrySupplier<ArmorMaterial> material, Type armorType, Tier tier) {
-        return ArmorersDreamItems.registerItem(name, () -> new ArmorItem(
+    private static RegistrySupplier<Item> registerArmorPiece(String name, RegistrySupplier<ArmorMaterial> material, Type armorType, Tier tier, PieceStat pieceStat) {
+        return ArmorersDreamItems.registerItem(name, () -> new ArmorersDreamArmorItem(
                 material,
                 armorType,
-                tier.properties.apply(ArmorersDreamItems.baseProperties().durability(armorType.getDurability(tier.durabilityFactor)))
+                tier.properties.apply(ArmorersDreamItems.baseProperties().durability(armorType.getDurability(tier.durabilityFactor))),
+                pieceStat
+
         ));
     }
 
@@ -281,18 +285,9 @@ public class ArmorersDreamArmor {
             }
         }
 
+        @SuppressWarnings("unused")
         public Effect(Holder<MobEffect> effect, int duration, int amplifier) {
             this(effect, duration, amplifier, false, false, true);
-        }
-
-        public static Effect getEffectFromInstance(MobEffectInstance instance) {
-            return new Effect(
-                    instance.getEffect(),
-                    instance.getDuration(),
-                    instance.getAmplifier(),
-                    instance.isAmbient(),
-                    instance.isVisible(),
-                    instance.showIcon());
         }
 
         public MobEffectInstance getInstance() {
@@ -301,6 +296,7 @@ public class ArmorersDreamArmor {
     }
 
     public record ExtraStat(
+            ResourceLocation id,
             Holder<Attribute> attribute,
             double value,
             AttributeModifier.Operation operation
@@ -361,17 +357,6 @@ public class ArmorersDreamArmor {
             return unmodifiableMap(map);
         }
 
-        public Map<Type, PieceStat> getAllPieceStats() {
-            EnumMap<Type, PieceStat> map = Util.make(new EnumMap<>(Type.class), m -> {
-                m.put(Type.HELMET, helmet);
-                m.put(Type.CHESTPLATE, chestplate);
-                m.put(Type.LEGGINGS, leggings);
-                m.put(Type.BOOTS, boots);
-                m.put(Type.BODY, body);
-            });
-            return unmodifiableMap(map);
-        }
-
         public static Stats getScaledStats(Stats stats, double tierScalar) {
             return new Stats(
                     new PieceStat((int) Math.floor(stats.helmet.defence * tierScalar), stats.helmet.extraStats, stats.helmet.effects),
@@ -407,9 +392,7 @@ public class ArmorersDreamArmor {
                         var tieredIngredients = ARMOR_INGREDIENTS.get(tier);
                         ingredientMap.put(c,tieredIngredients.get(((TemplateIngredient) ingredient).tierIngredient));
                     }
-                    case INGREDIENT -> {
-                        ingredientMap.put(c, ((FinalIngredient)ingredient).ingredient);
-                    }
+                    case INGREDIENT -> ingredientMap.put(c, ((FinalIngredient)ingredient).ingredient);
                 }
             }
             return Map.copyOf(ingredientMap);
@@ -417,7 +400,7 @@ public class ArmorersDreamArmor {
     }
 
     public sealed interface ArmorRecipe permits CraftingRecipe, SmithingRecipe {
-        public RecipeType getRecipeType();
+        RecipeType getRecipeType();
     }
 
     public record CraftingRecipe () implements ArmorRecipe {
