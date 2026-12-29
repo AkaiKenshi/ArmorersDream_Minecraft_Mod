@@ -1,7 +1,9 @@
 package com.akaikenshi.items.equipment;
 
+import com.akaikenshi.ArmorersDreamMod;
 import com.google.common.base.Suppliers;
 import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -34,10 +36,17 @@ public class ArmorersDreamArmorItem extends ArmorItem {
         this.combinedModifiers = Suppliers.memoize(() -> {
             ItemAttributeModifiers modifiers = super.getDefaultAttributeModifiers();
             EquipmentSlotGroup slotGroup = EquipmentSlotGroup.bySlot(this.getEquipmentSlot());
+            String slotName = this.getEquipmentSlot().getName();
+
             for (var attribute : attributes) {
+                ResourceLocation modifierId = ResourceLocation.fromNamespaceAndPath(
+                        ArmorersDreamMod.MOD_ID,
+                        "armor." + slotName + "." + attribute.id().getNamespace() + "." + attribute.id().getPath()
+                );
+
                 modifiers = modifiers.withModifierAdded(
-                        attribute.attribute(),
-                        new AttributeModifier(attribute.id(), attribute.value(), attribute.operation()),
+                        attribute.loadAttributeFromId().orElseThrow(() -> new IllegalArgumentException("Iligal Attribute: "+ attribute.id())),
+                        new AttributeModifier(modifierId, attribute.value(), attribute.operation()),
                         slotGroup);
             }
             return modifiers;

@@ -91,26 +91,26 @@ public class ArmorersDreamDynamicAssets extends DynamicClientResourceProvider {
                     createRecoloredTexture(manager, templatePath, paletteItem));
 
             for (Type armorPiece : List.of(Type.HELMET, Type.CHESTPLATE, Type.LEGGINGS, Type.BOOTS)) {
-                ResourceLocation piceId = set.getPiece(armorPiece).getId();
+                ResourceLocation pieceId = set.getPiece(armorPiece).getId();
                 ResourceLocation armorPieceTemplatePath = ResourceLocation.fromNamespaceAndPath(
                         ArmorersDreamMod.MOD_ID, "templates/item/metal_" + styleId + "_" + armorPiece.getName() +".png");
                 ResourceLocation armorPieceOutputId = ResourceLocation.fromNamespaceAndPath(
-                        ArmorersDreamMod.MOD_ID, "item/" + piceId.getPath());
+                        ArmorersDreamMod.MOD_ID, "item/" + pieceId.getPath());
                 sink.addTextureIfNotPresent(manager, armorPieceOutputId, () ->
                         createRecoloredTexture(manager, armorPieceTemplatePath, paletteItem));
                 JsonObject textures = new JsonObject();
                 if (set.dyeableSlots().contains(armorPiece)){
                     textures.addProperty("layer0", ArmorersDreamMod.MOD_ID+":item/"+styleId+"_tunic_"+armorPiece.getName());
-                    textures.addProperty("layer1", ArmorersDreamMod.MOD_ID+":item/" + piceId.getPath());
+                    textures.addProperty("layer1", ArmorersDreamMod.MOD_ID+":item/" + pieceId.getPath());
                 } else {
-                    textures.addProperty("layer0", ArmorersDreamMod.MOD_ID+":item/" + piceId.getPath());
+                    textures.addProperty("layer0", ArmorersDreamMod.MOD_ID+":item/" + pieceId.getPath());
                 }
 
                 JsonObject model = new JsonObject();
                 model.addProperty("parent", "minecraft:item/generated");
                 model.add("textures",textures);
 
-                sink.addItemModel(piceId,model);
+                sink.addItemModel(pieceId,model);
             }
         }
     }
@@ -118,6 +118,10 @@ public class ArmorersDreamDynamicAssets extends DynamicClientResourceProvider {
 
     @Override
     public void addDynamicTranslations(AfterLanguageLoadEvent languageEvent) {
+        languageEvent.addEntry(
+                "category.armorers_tab",
+                "Armorer's Dream"
+        );
         for (ArmorersDreamArmor.ArmorSet set : ArmorersDreamArmor.ARMOR_SETS.values()){
             for (var armorPiece : set.getAllArmorPieces()){
                 ResourceLocation pieceId = armorPiece.getId();
@@ -126,6 +130,7 @@ public class ArmorersDreamDynamicAssets extends DynamicClientResourceProvider {
             }
         }
         for (Tier tier: ArmorersDreamArmor.TIERS ) {
+            if(tier.armorRecipe().getRecipeType() == ArmorersDreamArmor.RecipeType.SMITH) continue;
             for(var ingredient : ArmorersDreamArmor.CUSTOM_INGREDIENTS.get(tier.ingredientType())){
                 String id = ingredient.tierIngredientId().formatted(tier.id());
                 ResourceLocation itemId = ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, id);

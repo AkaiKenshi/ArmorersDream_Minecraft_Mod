@@ -40,5 +40,12 @@ versionRange = "[${armor_model_api_version},)"
 ordering = "NONE"
 side = "BOTH"
 
+[[dependencies.armorers_dream]]
+modId = "moonlight"
+type = "required"
+versionRange = "[${moonlight_version},)"
+ordering = "AFTER"
+side = "BOTH"
+
 [[mixins]]
 config = "armorers_dream.mixins.json"

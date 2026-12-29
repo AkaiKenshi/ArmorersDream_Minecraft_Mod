@@ -44,7 +44,7 @@ import java.util.function.Supplier;
 
 public class ArmorersDreamDynamicDatagen extends DynamicServerResourceProvider {
     public ArmorersDreamDynamicDatagen() {
-        super(ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, "dynamic_assets"),
+        super(ResourceLocation.fromNamespaceAndPath(ArmorersDreamMod.MOD_ID, "dynamic_data"),
                 PackGenerationStrategy.REGEN_ON_EVERY_RELOAD);
     }
 
@@ -91,7 +91,7 @@ public class ArmorersDreamDynamicDatagen extends DynamicServerResourceProvider {
                             throw new IllegalStateException("Missing base armor set for smithing recipe: " + baseSetId);
                         }
                         JsonObject recipeJson = buildSmithingRecipe(
-                                recipe.Template(),
+                                recipe.template(),
                                 () -> Ingredient.of(baseSet.getPiece(type).get()),
                                 recipe.additionalIngredient(), set.getPiece(type));
 

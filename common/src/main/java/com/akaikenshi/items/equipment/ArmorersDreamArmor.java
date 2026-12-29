@@ -6,7 +6,9 @@ import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.Util;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -33,7 +35,155 @@ public class ArmorersDreamArmor {
 
     //TODO change this code to accept JSON
     public final static List<Tier> TIERS = getDefaultTiers();
+/*
 
+    public static final List<Style> STYLES =
+            List.of(
+                    new Style("knight",
+                            Map.of(
+                                    "iron", new Stats(2, 6, 5, 2, 0),
+                                    "golden", new Stats(2, 5, 3, 1, 0),
+                                    "diamond", new Stats(3, 8, 5, 2, 0),
+                                    "netherite", new Stats(3, 8, 6, 3, 0)),
+                            new Stats(2, 6, 5, 2, 0),
+                            List.of(Type.CHESTPLATE, Type.LEGGINGS),
+                            new CraftingPattern(List.of("PIP", "I I"), List.of("P P", "III", "WWW"), List.of("PIP", "I I", "W W"), List.of("P P", "I I"),
+                                    Map.of('I', new TemplateIngredient(0), 'P', new TemplateIngredient(1), 'W', new FinalIngredient(() -> Ingredient.of(ItemTags.WOOL))))),
+                    new Style("paladin",
+                            Map.of(
+                                    "iron", new Stats(
+                                            new PieceStat(2, List.of(new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "healing"), 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(6, List.of(new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "healing"), 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(5, List.of(new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "healing"), 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(2, List.of(new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "healing"), 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(0, List.of(new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "healing"), 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null)),
+                                    // Derived (not in sheet): 0.7x Tier 1 iron bonus
+                                    "golden", new Stats(
+                                            new PieceStat(2, List.of(new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "healing"), 0.07, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(5, List.of(new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "healing"), 0.07, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(3, List.of(new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "healing"), 0.07, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(1, List.of(new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "healing"), 0.07, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(0, List.of(new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "healing"), 0.07, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null)),
+                                    "diamond", new Stats(
+                                            new PieceStat(3, List.of(new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "healing"), 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(8, List.of(new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "healing"), 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(6, List.of(new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "healing"), 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(3, List.of(new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "healing"), 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(0, List.of(new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "healing"), 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null)),
+                                    "netherite", new Stats(
+                                            new PieceStat(3, List.of(new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "healing"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(8, List.of(new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "healing"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(6, List.of(new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "healing"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(3, List.of(new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "healing"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(0, List.of(new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "healing"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null))),
+                            new Stats(2, 6, 5, 2, 0),
+                            List.of(Type.CHESTPLATE, Type.LEGGINGS),
+                            new CraftingPattern(List.of("PIP", "P P"), List.of("P P", "PIP", "WWW"), List.of("PIP", "P P", "W W"), List.of("P P", "P P"),
+                                    Map.of('I', new TemplateIngredient(0), 'P', new TemplateIngredient(1), 'W', new FinalIngredient(() -> Ingredient.of(ItemTags.WOOL))))),
+                    new Style("archer",
+                            Map.of(
+                                    "iron", new Stats(2, 5, 4, 1, 0),
+                                    "golden", new Stats(1, 4, 3, 1, 0),
+                                    "diamond", new Stats(2, 6, 5, 2, 0),
+                                    "netherite", new Stats(2, 6, 5, 2, 0)),
+                            new Stats(2, 5, 4, 1, 0),
+                            List.of(Type.CHESTPLATE, Type.LEGGINGS),
+                            new CraftingPattern(List.of("IPI", "I I"), List.of("P P", "IPI", "WWW"), List.of("IPI", "I I", "W W"), List.of("I I", "P P"),
+                                    Map.of('I', new TemplateIngredient(0), 'P', new TemplateIngredient(1), 'W', new FinalIngredient(() -> Ingredient.of(ItemTags.WOOL))))),
+                    new Style("mage",
+                            Map.of(
+                                    "iron", new Stats(
+                                            new PieceStat(1, List.of(
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "arcane"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "fire"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "frost"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(3, List.of(
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "arcane"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "fire"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "frost"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(2, List.of(
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "arcane"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "fire"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "frost"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(1, List.of(
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "arcane"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "fire"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "frost"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(0, List.of(
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "arcane"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "fire"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "frost"), 0.2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null)),
+                                    // Derived (not in sheet): 0.7x Tier 1 iron bonus
+                                    "golden", new Stats(
+                                            new PieceStat(1, List.of(
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "arcane"), 0.14, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "fire"), 0.14, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "frost"), 0.14, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(2, List.of(
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "arcane"), 0.14, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "fire"), 0.14, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "frost"), 0.14, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(1, List.of(
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "arcane"), 0.14, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "fire"), 0.14, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "frost"), 0.14, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(1, List.of(
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "arcane"), 0.14, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "fire"), 0.14, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "frost"), 0.14, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(0, List.of(
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "arcane"), 0.14, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "fire"), 0.14, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "frost"), 0.14, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null)),
+                                    "diamond", new Stats(
+                                            new PieceStat(1, List.of(
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "arcane"), 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "fire"), 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "frost"), 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(3, List.of(
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "arcane"), 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "fire"), 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "frost"), 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(2, List.of(
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "arcane"), 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "fire"), 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "frost"), 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(1, List.of(
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "arcane"), 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "fire"), 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "frost"), 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(0, List.of(
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "arcane"), 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "fire"), 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "frost"), 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null)),
+                                    "netherite", new Stats(
+                                            new PieceStat(1, List.of(
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "arcane"), 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "fire"), 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "frost"), 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(3, List.of(
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "arcane"), 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "fire"), 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "frost"), 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(2, List.of(
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "arcane"), 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "fire"), 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "frost"), 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(1, List.of(
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "arcane"), 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "fire"), 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "frost"), 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null),
+                                            new PieceStat(0, List.of(
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "arcane"), 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "fire"), 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
+                                                    new ExtraStat(ResourceLocation.fromNamespaceAndPath("spell_power", "frost"), 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)), null))),
+                            new Stats(1, 3, 2, 1, 0),
+                            List.of(Type.CHESTPLATE, Type.LEGGINGS, Type.HELMET),
+                            new CraftingPattern(List.of("WPW", "I I"), List.of("P P", "IWI", "WWW"), List.of("WPW", "I I", "W W"), List.of("W W", "I I"),
+                                    Map.of('I', new TemplateIngredient(0), 'P', new TemplateIngredient(1), 'W', new FinalIngredient(() -> Ingredient.of(ItemTags.WOOL)))))
+            );
+
+ */
     //TODO change this code to accept JSON
     public static final List<Style> STYLES =
             List.of(
@@ -103,6 +253,7 @@ public class ArmorersDreamArmor {
             for (Tier tier : TIERS) {
                 var id = tier.id + "_" + style.id;
                 var stats = style.tieredStats.get(tier.id());
+                if (stats == null) stats = Stats.getScaledStats(style.fallbackStats, tier.tierScaler);
                 armorSets.put(id,
                         registerArmorSet(tier, style,
                                 style.dyeablePieces,
@@ -135,7 +286,7 @@ public class ArmorersDreamArmor {
         return tempMaterials;
     }
 
-    private static ArmorSet registerArmorSet(Tier tier, Style style, List<Type> dyeableSlots, RegistrySupplier<ArmorMaterial> material,Stats stats) {
+    private static ArmorSet registerArmorSet(Tier tier, Style style, List<Type> dyeableSlots, RegistrySupplier<ArmorMaterial> material, Stats stats) {
         return new ArmorSet(
                 style,
                 tier,
@@ -159,7 +310,7 @@ public class ArmorersDreamArmor {
 
     private static RegistrySupplier<ArmorMaterial> registerArmorMaterial(
             String idPath, Stats stats,
-            int enchantability, Holder<SoundEvent> equipSound, Supplier<net.minecraft.world.item.crafting.Ingredient> repairIngredient,
+            int enchantability, Holder<SoundEvent> equipSound, Supplier<Ingredient> repairIngredient,
             String texturePath, float toughness, float knockbackResistance
     ) {
         return ARMOR_MATERIALS.register(
@@ -178,9 +329,9 @@ public class ArmorersDreamArmor {
 
     //TODO change temporary code when I make it in to JSON
     private static List<Tier> getDefaultTiers() {
-        Tier iron = new Tier("iron", 1.0f, 15, SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.of(Items.IRON_INGOT),  "metal",0.0f, 0.0f, 9, () -> Items.IRON_INGOT, new CraftingRecipe(), Map.of());
-        Tier golden = new Tier("golden", 0.7f, 7, SoundEvents.ARMOR_EQUIP_GOLD, () -> Ingredient.of(Items.GOLD_INGOT), "metal",  0.0f, 0.0f, 25, () -> Items.GOLD_INGOT,new CraftingRecipe(), Map.of());
-        Tier diamond = new Tier("diamond", 1.3f, 33, SoundEvents.ARMOR_EQUIP_DIAMOND, () -> Ingredient.of(Items.DIAMOND), "gem" ,2.0f, 0.0f, 10, () -> Items.DIAMOND, new CraftingRecipe(), Map.of());
+        Tier iron = new Tier("iron", 1.0f, 15, SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.of(Items.IRON_INGOT), "metal", 0.0f, 0.0f, 9, () -> Items.IRON_INGOT, new CraftingRecipe(), Map.of());
+        Tier golden = new Tier("golden", 0.7f, 7, SoundEvents.ARMOR_EQUIP_GOLD, () -> Ingredient.of(Items.GOLD_INGOT), "metal", 0.0f, 0.0f, 25, () -> Items.GOLD_INGOT, new CraftingRecipe(), Map.of());
+        Tier diamond = new Tier("diamond", 1.3f, 33, SoundEvents.ARMOR_EQUIP_DIAMOND, () -> Ingredient.of(Items.DIAMOND), "gem", 2.0f, 0.0f, 10, () -> Items.DIAMOND, new CraftingRecipe(), Map.of());
         Tier netherite = new Tier("netherite", 1.4f, 37, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Ingredient.of(Items.NETHERITE_INGOT), "metal", 3.0f, 0.1f, 15, () -> Items.NETHERITE_INGOT,
                 new SmithingRecipe(diamond, () -> Ingredient.of(Items.NETHERITE_INGOT), () -> Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE)), Map.of(), Item.Properties::fireResistant);
 
@@ -198,7 +349,7 @@ public class ArmorersDreamArmor {
             }
             List<Supplier<Ingredient>> tieredIngredients = new ArrayList<>();
             tieredIngredients.add(tier.repairIngredient);
-            for (var customIngredient : customIngredients){
+            for (var customIngredient : customIngredients) {
                 String ingId = customIngredient.tierIngredientId.formatted(tier.id);
                 RegistrySupplier<Item> item = ArmorersDreamItems.registerItem(ingId, () -> new Item(ArmorersDreamItems.baseProperties()));
                 tieredIngredients.add(() -> Ingredient.of(item.get()));
@@ -265,7 +416,8 @@ public class ArmorersDreamArmor {
             Stats fallbackStats,
             List<Type> dyeablePieces,
             CraftingPattern pattern
-    ) { }
+    ) {
+    }
 
     public record Effect(
             Holder<MobEffect> effect,
@@ -297,13 +449,19 @@ public class ArmorersDreamArmor {
 
     public record ExtraStat(
             ResourceLocation id,
-            Holder<Attribute> attribute,
             double value,
             AttributeModifier.Operation operation
     ) {
+
         public ExtraStat {
-            Objects.requireNonNull(attribute, "attribute");
+            Objects.requireNonNull(id, "id");
             Objects.requireNonNull(operation, "operation");
+        }
+        public Optional<Holder<Attribute>> loadAttributeFromId(){
+            if (id == null)
+                return Optional.empty();
+            ResourceKey<Attribute> key = ResourceKey.create(Registries.ATTRIBUTE, id);
+            return BuiltInRegistries.ATTRIBUTE.getHolder(key).map(ref -> ref);
         }
     }
 
@@ -383,16 +541,16 @@ public class ArmorersDreamArmor {
             List<String> leggingsRecipe, List<String> bootsRecipe,
             Map<Character, CraftingIngredient> ingredients
     ) {
-        public Map<Character,Supplier<Ingredient>> getTieredIngredients(Tier tier) {
+        public Map<Character, Supplier<Ingredient>> getTieredIngredients(Tier tier) {
             Map<Character, Supplier<Ingredient>> ingredientMap = new HashMap<>();
             for (Character c : ingredients.keySet()) {
                 var ingredient = ingredients.get(c);
                 switch (ingredient.getIngredientRole()) {
                     case TEMPLATE -> {
                         var tieredIngredients = ARMOR_INGREDIENTS.get(tier);
-                        ingredientMap.put(c,tieredIngredients.get(((TemplateIngredient) ingredient).tierIngredient));
+                        ingredientMap.put(c, tieredIngredients.get(((TemplateIngredient) ingredient).tierIngredient));
                     }
-                    case INGREDIENT -> ingredientMap.put(c, ((FinalIngredient)ingredient).ingredient);
+                    case INGREDIENT -> ingredientMap.put(c, ((FinalIngredient) ingredient).ingredient);
                 }
             }
             return Map.copyOf(ingredientMap);
@@ -403,34 +561,45 @@ public class ArmorersDreamArmor {
         RecipeType getRecipeType();
     }
 
-    public record CraftingRecipe () implements ArmorRecipe {
+    public record CraftingRecipe() implements ArmorRecipe {
         @Override
-        public RecipeType getRecipeType() { return RecipeType.CRAFT; }
+        public RecipeType getRecipeType() {
+            return RecipeType.CRAFT;
+        }
     }
 
-    public record SmithingRecipe(Tier baseTier, Supplier<net.minecraft.world.item.crafting.Ingredient> additionalIngredient, Supplier<net.minecraft.world.item.crafting.Ingredient> Template)
+    public record SmithingRecipe(Tier baseTier, Supplier<Ingredient> additionalIngredient,
+                                 Supplier<Ingredient> template)
             implements ArmorRecipe {
         @Override
-        public RecipeType getRecipeType() { return RecipeType.SMITH; }
+        public RecipeType getRecipeType() {
+            return RecipeType.SMITH;
+        }
     }
 
-    public record CustomTieredIngredient( String tierIngredient, String tierIngredientId) {}
+    public record CustomTieredIngredient(String tierIngredient, String tierIngredientId) {
+    }
 
-    public interface CraftingIngredient {
+    public sealed interface CraftingIngredient permits FinalIngredient, TemplateIngredient {
         IngredientRole getIngredientRole();
     }
 
-    public record FinalIngredient(Supplier<Ingredient> ingredient) implements CraftingIngredient{
+    public record FinalIngredient(Supplier<Ingredient> ingredient) implements CraftingIngredient {
         @Override
-        public IngredientRole getIngredientRole() { return IngredientRole.INGREDIENT; }
+        public IngredientRole getIngredientRole() {
+            return IngredientRole.INGREDIENT;
+        }
     }
 
-    public record TemplateIngredient(int tierIngredient) implements CraftingIngredient{
+    public record TemplateIngredient(int tierIngredient) implements CraftingIngredient {
         @Override
-        public IngredientRole getIngredientRole() { return IngredientRole.TEMPLATE;}
+        public IngredientRole getIngredientRole() {
+            return IngredientRole.TEMPLATE;
+        }
     }
 
     public enum RecipeType {CRAFT, SMITH}
+
     public enum IngredientRole {TEMPLATE, INGREDIENT}
     //endregion
 
